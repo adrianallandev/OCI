@@ -1,577 +1,1988 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Your 7-Pillar Mirror Script</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Oracle OCI — Sr. Director Interview Prep | Adrian Fuller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
 <style>
   :root {
-    --bg: #0a0a0f; --surface: #12121a; --surface2: #1a1a26;
-    --border: rgba(255,255,255,0.07); --text: #e8e4d8; --muted: #7a7590;
-    --gold: #c9a84c; --gold2: #e8c97a; --green: #2d8a5e; --red: #8a2d2d;
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --oracle-red: #c74634;
+    --oracle-red-dim: #8b2f23;
+    --gold: #e8a923;
+    --gold-dim: #7a5a12;
+    --teal: #00b5c8;
+    --teal-dim: #004e57;
+    --text: #e8ecf4;
+    --text-muted: #7a8aaa;
+    --text-dim: #3d4f6a;
+    --navy: #1B3A5C;
+    --steel: #2E6DA4;
+    --green: #22c55e;
+    --green-dim: #14532d;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --radius: 12px;
+    --radius-sm: 8px;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
-  .orb { position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.12; pointer-events: none; z-index: 0; }
-  .orb1 { width: 500px; height: 500px; background: #4a3080; top: -100px; right: -100px; }
-  .orb2 { width: 400px; height: 400px; background: #2a4a6a; bottom: 100px; left: -80px; }
-  .orb3 { width: 300px; height: 300px; background: #6a4a20; top: 40%; left: 30%; }
-  .container { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
-  .eyebrow { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; opacity: 0; animation: fadeUp 0.6s ease forwards 0.1s; }
-  h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 7vw, 56px); font-weight: 300; line-height: 1.1; margin-bottom: 8px; opacity: 0; animation: fadeUp 0.6s ease forwards 0.2s; }
-  h1 em { font-style: italic; color: var(--gold2); }
-  .subtitle { font-size: 14px; color: var(--muted); font-weight: 300; margin-bottom: 32px; opacity: 0; animation: fadeUp 0.6s ease forwards 0.3s; }
 
-  /* API KEY SETUP */
-  .api-setup { background: var(--surface); border: 1px solid rgba(201,168,76,0.3); border-radius: 12px; padding: 20px; margin-bottom: 24px; opacity: 0; animation: fadeUp 0.6s ease forwards 0.35s; }
-  .api-setup.connected { border-color: rgba(45,138,94,0.4); }
-  .api-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-  .api-title { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); }
-  .api-status { display: flex; align-items: center; gap: 6px; font-size: 12px; }
-  .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
-  .status-dot.connected { background: var(--green); }
-  .status-dot.error { background: var(--red); }
-  .api-row { display: flex; gap: 10px; }
-  .api-input { flex: 1; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-family: 'Outfit', sans-serif; font-size: 13px; padding: 10px 14px; outline: none; transition: border-color 0.2s; }
-  .api-input:focus { border-color: var(--gold); }
-  .api-input::placeholder { color: var(--muted); }
-  .api-btn { padding: 10px 18px; background: var(--gold); color: #0a0a0f; border: none; border-radius: 8px; font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: opacity 0.2s; white-space: nowrap; }
-  .api-btn:hover { opacity: 0.85; }
-  .api-note { font-size: 11px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
-  .api-note a { color: var(--gold); text-decoration: none; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  /* VOICE PICKER */
-  .voice-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 20px; opacity: 0; animation: fadeUp 0.5s ease forwards 0.4s; }
-  .voice-panel-title { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
-  .voice-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 14px; }
-  .voice-chip { padding: 8px 12px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; transition: all 0.2s; }
-  .voice-chip:hover { border-color: var(--gold); }
-  .voice-chip.selected { border-color: var(--gold); background: rgba(201,168,76,0.1); }
-  .voice-chip-name { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
-  .voice-chip-desc { font-size: 10px; color: var(--muted); }
-  .voice-chip-play { display: flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 10px; color: var(--gold); cursor: pointer; }
-  .settings-row { display: flex; gap: 16px; flex-wrap: wrap; }
-  .setting-group { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 120px; }
-  .setting-label { font-size: 11px; color: var(--muted); }
-  input[type=range] { -webkit-appearance: none; height: 2px; background: var(--border); border-radius: 1px; outline: none; width: 100%; }
-  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); cursor: pointer; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
 
-  /* MODE */
-  .mode-row { display: flex; gap: 10px; margin-bottom: 20px; opacity: 0; animation: fadeUp 0.6s ease forwards 0.45s; }
-  .mode-btn { flex: 1; padding: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: var(--muted); font-family: 'Outfit', sans-serif; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; }
-  .mode-btn:hover { border-color: var(--gold); color: var(--text); }
-  .mode-btn.active { background: var(--gold); color: #0a0a0f; border-color: var(--gold); font-weight: 500; }
+  /* ── HEADER ─────────────────────────────────── */
+  .app-header {
+    background: linear-gradient(135deg, #0a0e1a 0%, #0f1825 50%, #0a1220 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .header-left { display: flex; align-items: center; gap: 16px; }
+  .oracle-badge {
+    width: 44px; height: 44px;
+    background: var(--oracle-red);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 800; font-size: 18px; color: #fff;
+    flex-shrink: 0;
+  }
+  .header-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--text); }
+  .header-sub { font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); margin-top: 2px; }
 
-  /* MASTER PLAY */
-  .master-play { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; padding: 18px 24px; background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05)); border: 1px solid rgba(201,168,76,0.4); border-radius: 12px; color: var(--gold2); font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 500; letter-spacing: 0.05em; cursor: pointer; transition: all 0.25s; margin-bottom: 32px; opacity: 0; animation: fadeUp 0.6s ease forwards 0.5s; position: relative; overflow: hidden; }
-  .master-play:hover { background: linear-gradient(135deg, rgba(201,168,76,0.25), rgba(201,168,76,0.1)); }
-  .play-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.2s; }
-  .master-play:hover .play-icon { transform: scale(1.1); }
-  .play-icon svg { width: 14px; height: 14px; }
-  .waveform { display: flex; align-items: center; gap: 3px; height: 24px; }
-  .wave-bar { width: 3px; background: var(--gold); border-radius: 2px; height: 4px; }
-  .playing .wave-bar { animation: wave var(--dur,0.8s) ease-in-out infinite alternate; }
-  @keyframes wave { to { height: var(--h,20px); } }
-  .prog-wrap { position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: rgba(255,255,255,0.05); border-radius: 0 0 12px 12px; }
-  .prog-fill { height: 100%; background: var(--gold); border-radius: inherit; width: 0%; transition: width 0.4s linear; }
+  .api-status {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; font-family: var(--font-mono);
+    color: var(--text-muted);
+  }
+  .api-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--oracle-red);
+    animation: pulse 2s infinite;
+  }
+  .api-dot.active { background: var(--green); }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
 
-  /* PILLAR CARDS */
-  .pillars { display: flex; flex-direction: column; gap: 12px; }
-  .pillar-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color 0.3s, box-shadow 0.3s; opacity: 0; animation: fadeUp 0.5s ease forwards; }
-  .pillar-card.speaking-card { border-color: var(--gold2); box-shadow: 0 0 40px rgba(232,201,122,0.15); }
-  .pillar-header { display: flex; align-items: center; gap: 14px; padding: 16px 18px; cursor: pointer; user-select: none; }
-  .pillar-num { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300; width: 32px; flex-shrink: 0; line-height: 1; }
-  .pillar-info { flex: 1; }
-  .pillar-name { font-size: 14px; font-weight: 500; letter-spacing: 0.04em; margin-bottom: 2px; }
-  .pillar-tag { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
-  .pillar-controls { display: flex; align-items: center; gap: 6px; }
-  .icon-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface2); color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; flex-shrink: 0; }
-  .icon-btn:hover { border-color: var(--gold); color: var(--gold); }
-  .icon-btn.speaking { background: var(--gold); color: #0a0a0f; border-color: var(--gold); }
-  .icon-btn.loading { border-color: var(--gold); }
-  .icon-btn svg { width: 13px; height: 13px; }
-  .expand-btn { width: 28px; height: 28px; border-radius: 50%; border: none; background: none; color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.3s; flex-shrink: 0; font-size: 16px; }
-  .pillar-card.expanded .expand-btn { transform: rotate(180deg); }
-  .pillar-body { display: none; padding: 0 18px 18px 64px; }
-  .pillar-card.expanded .pillar-body { display: block; }
-  .speaking-indicator { display: none; align-items: center; gap: 8px; padding: 6px 18px 12px 64px; font-size: 12px; color: var(--gold); }
-  .pillar-card.speaking-card .speaking-indicator { display: flex; }
-  .dot-anim { display: flex; gap: 3px; }
-  .dot-anim span { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); animation: dotBounce 1.2s ease-in-out infinite; }
-  .dot-anim span:nth-child(2) { animation-delay: 0.2s; }
-  .dot-anim span:nth-child(3) { animation-delay: 0.4s; }
-  @keyframes dotBounce { 0%,80%,100%{transform:scale(0.6);opacity:0.4} 40%{transform:scale(1);opacity:1} }
-  .script-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-  .script-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); }
-  .version-badge { display: inline-flex; align-items: center; padding: 2px 8px; background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.2); border-radius: 10px; font-size: 10px; color: var(--gold); margin-left: 8px; }
-  .regen-btn { display: flex; align-items: center; gap: 6px; padding: 5px 12px; background: var(--surface2); border: 1px solid var(--border); border-radius: 20px; color: var(--muted); font-family: 'Outfit', sans-serif; font-size: 11px; letter-spacing: 0.06em; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
-  .regen-btn:hover { border-color: var(--gold); color: var(--gold); }
-  .regen-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .regen-btn svg { width: 11px; height: 11px; }
-  .regen-btn.spinning svg { animation: spin 0.8s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .script-text { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 300; line-height: 1.75; color: var(--text); border-left: 1px solid rgba(201,168,76,0.3); padding-left: 16px; margin-bottom: 14px; min-height: 60px; transition: opacity 0.3s; }
-  .script-text.fading { opacity: 0.3; }
-  .affirmation-note { font-size: 12px; color: var(--muted); line-height: 1.6; padding: 10px 12px; background: var(--surface2); border-radius: 6px; }
+  /* ── LAYOUT ─────────────────────────────────── */
+  .app-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: calc(100vh - 85px);
+  }
 
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-  .footer-note { margin-top: 40px; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.7; opacity: 0; animation: fadeUp 0.5s ease forwards 1.2s; }
+  /* ── SIDEBAR ─────────────────────────────────── */
+  .sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 24px 0;
+    overflow-y: auto;
+    position: sticky;
+    top: 85px;
+    height: calc(100vh - 85px);
+  }
+  .sidebar-section { margin-bottom: 8px; }
+  .sidebar-label {
+    font-size: 10px; font-weight: 600;
+    color: var(--text-dim);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 12px 20px 6px;
+    font-family: var(--font-mono);
+  }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: all .15s;
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+  .nav-item:hover { background: rgba(255,255,255,.03); color: var(--text); }
+  .nav-item.active {
+    background: rgba(199,70,52,.07);
+    border-left-color: var(--oracle-red);
+    color: var(--text);
+  }
+  .nav-icon { font-size: 15px; width: 20px; text-align: center; flex-shrink: 0; }
+  .nav-count {
+    margin-left: auto;
+    background: var(--border);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 1px 7px;
+    border-radius: 20px;
+  }
+  .nav-item.active .nav-count { background: var(--oracle-red-dim); color: #fca; }
 
-  @media (max-width: 500px) { .pillar-body, .speaking-indicator { padding-left: 18px; } .voice-grid { grid-template-columns: 1fr 1fr; } }
+  /* ── MAIN ─────────────────────────────────── */
+  .main { padding: 32px 40px; overflow-y: auto; }
+
+  /* ── SECTION HEADER ─────────────────────────── */
+  .section-header {
+    margin-bottom: 28px;
+  }
+  .section-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--oracle-red);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .section-desc {
+    margin-top: 8px;
+    color: var(--text-muted);
+    font-size: 14px;
+    max-width: 680px;
+  }
+
+  /* ── OCI VALUES GRID ─────────────────────────── */
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+  .value-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .value-card:hover { border-color: var(--steel); }
+  .value-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent, var(--oracle-red));
+  }
+  .value-name {
+    font-family: var(--font-display);
+    font-weight: 700; font-size: 14px;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .value-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── Q&A CARDS ─────────────────────────────── */
+  .qa-grid { display: flex; flex-direction: column; gap: 16px; }
+
+  .qa-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .qa-card:hover { border-color: #2a3f5f; }
+
+  .qa-question {
+    display: flex; align-items: flex-start;
+    gap: 14px;
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .qa-question:hover { background: rgba(255,255,255,.015); }
+  .qa-question.open { background: rgba(199,70,52,.04); }
+
+  .qa-q-num {
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 1px;
+  }
+  .qa-q-text {
+    flex: 1;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .qa-q-tag {
+    flex-shrink: 0;
+    font-family: var(--font-mono); font-size: 10px;
+    padding: 3px 8px; border-radius: 4px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    text-transform: uppercase; letter-spacing: .05em;
+    align-self: flex-start;
+    margin-top: 3px;
+  }
+  .qa-q-tag.behavioral { background: rgba(232,169,35,.1); color: var(--gold); }
+  .qa-q-tag.technical { background: rgba(0,181,200,.1); color: var(--teal); }
+  .qa-q-tag.strategic { background: rgba(46,109,164,.1); color: #6fb3ff; }
+  .qa-q-tag.situational { background: rgba(199,70,52,.1); color: #ff9985; }
+
+  .qa-chevron {
+    flex-shrink: 0;
+    color: var(--text-dim);
+    font-size: 12px;
+    transition: transform .2s;
+    margin-top: 5px;
+  }
+  .qa-chevron.open { transform: rotate(90deg); }
+
+  .qa-answer {
+    display: none;
+    border-top: 1px solid var(--border);
+  }
+  .qa-answer.open { display: block; }
+  .qa-answer-inner { padding: 20px; }
+
+  /* STAR labels */
+  .star-block { display: flex; flex-direction: column; gap: 12px; }
+  .star-row { display: flex; gap: 12px; }
+  .star-label {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-weight: 700; font-size: 11px;
+    margin-top: 2px;
+  }
+  .star-label.S { background: rgba(199,70,52,.2); color: var(--oracle-red); }
+  .star-label.T { background: rgba(232,169,35,.2); color: var(--gold); }
+  .star-label.A { background: rgba(0,181,200,.2); color: var(--teal); }
+  .star-label.R { background: rgba(34,197,94,.2); color: var(--green); }
+  .star-text { font-size: 14px; color: var(--text); line-height: 1.6; flex: 1; }
+  .star-tip { font-size: 12px; font-family: var(--font-mono); color: var(--text-muted); font-style: italic; }
+
+  .plain-answer { font-size: 14px; color: var(--text); line-height: 1.7; }
+  .plain-answer strong { color: var(--teal); }
+  .plain-answer ul { margin: 10px 0 0 16px; }
+  .plain-answer li { margin-bottom: 6px; }
+
+  /* TTS bar */
+  .tts-bar {
+    display: flex; align-items: center; gap: 10px;
+    margin-top: 16px; padding-top: 16px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .tts-btn {
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text-muted);
+    font-size: 12px; font-family: var(--font-mono);
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .tts-btn:hover { border-color: var(--teal); color: var(--teal); }
+  .tts-btn.playing { border-color: var(--green); color: var(--green); background: rgba(34,197,94,.07); }
+  .tts-btn.loading { border-color: var(--gold); color: var(--gold); }
+  .tts-btn:disabled { opacity: .4; cursor: default; }
+  .tts-label { font-size: 11px; color: var(--text-dim); font-family: var(--font-mono); }
+
+  /* ── PROCESS TIMELINE ─────────────────────────── */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .timeline-item {
+    display: flex; gap: 20px;
+    padding-bottom: 28px;
+    position: relative;
+  }
+  .timeline-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 19px; top: 40px; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+  .timeline-dot {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--oracle-red);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-weight: 700; font-size: 14px;
+    color: var(--oracle-red);
+    flex-shrink: 0;
+  }
+  .timeline-content { flex: 1; }
+  .timeline-title {
+    font-family: var(--font-display); font-weight: 700; font-size: 15px;
+    color: var(--text); margin-bottom: 6px;
+  }
+  .timeline-body { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+  .timeline-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .t-tag {
+    font-size: 11px; font-family: var(--font-mono);
+    padding: 2px 8px; border-radius: 4px;
+    background: var(--surface2); color: var(--text-dim);
+    border: 1px solid var(--border);
+  }
+
+  /* ── OCI CHEAT SHEET ─────────────────────────── */
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+  }
+  .cheat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  .cheat-title {
+    font-family: var(--font-display); font-weight: 700; font-size: 13px;
+    color: var(--teal); margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .cheat-body { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+  .cheat-body code {
+    background: var(--surface2);
+    color: var(--gold);
+    padding: 1px 5px; border-radius: 3px;
+    font-family: var(--font-mono); font-size: 12px;
+  }
+
+  /* ── API SETUP ─────────────────────────────── */
+  .setup-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .setup-title {
+    font-family: var(--font-display); font-weight: 700; font-size: 16px;
+    color: var(--text); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .setup-input-row { display: flex; gap: 10px; margin-top: 12px; }
+  .setup-input {
+    flex: 1;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-family: var(--font-mono); font-size: 13px;
+    outline: none;
+    transition: border-color .15s;
+  }
+  .setup-input:focus { border-color: var(--teal); }
+  .setup-input::placeholder { color: var(--text-dim); }
+  .setup-save {
+    padding: 10px 20px;
+    background: var(--oracle-red);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-display); font-weight: 700; font-size: 13px;
+    cursor: pointer;
+    transition: background .15s;
+    white-space: nowrap;
+  }
+  .setup-save:hover { background: #e05540; }
+  .setup-note {
+    font-size: 12px; font-family: var(--font-mono);
+    color: var(--text-dim); margin-top: 10px;
+    line-height: 1.6;
+  }
+  .setup-note a { color: var(--teal); text-decoration: none; }
+
+  /* ── PROGRESS ─────────────────────────────── */
+  .progress-bar-wrap {
+    background: var(--surface2);
+    border-radius: 4px; height: 4px;
+    overflow: hidden; margin-top: 4px;
+  }
+  .progress-bar-fill {
+    height: 100%; border-radius: 4px;
+    background: linear-gradient(90deg, var(--oracle-red), var(--gold));
+    transition: width .3s;
+  }
+
+  /* ── KEY STORIES ─────────────────────────────── */
+  .stories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .story-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    cursor: pointer;
+    transition: border-color .2s;
+  }
+  .story-card:hover { border-color: var(--steel); }
+  .story-tag {
+    font-size: 10px; font-family: var(--font-mono);
+    color: var(--oracle-red); letter-spacing: .1em;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .story-title {
+    font-family: var(--font-display); font-weight: 700; font-size: 14px;
+    color: var(--text); margin-bottom: 8px;
+  }
+  .story-metric {
+    font-family: var(--font-display); font-weight: 800; font-size: 22px;
+    color: var(--gold);
+  }
+  .story-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  /* ── PLAYALL ─────────────────────────────── */
+  .play-all-bar {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+  }
+  .play-all-btn {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 20px;
+    background: var(--oracle-red);
+    color: #fff; border: none; border-radius: 8px;
+    font-family: var(--font-display); font-weight: 700; font-size: 13px;
+    cursor: pointer; transition: background .15s; white-space: nowrap;
+  }
+  .play-all-btn:hover { background: #e05540; }
+  .play-all-btn:disabled { opacity: .4; cursor: default; }
+  .play-all-info { font-size: 13px; color: var(--text-muted); }
+  .play-all-info strong { color: var(--text); }
+
+  /* ── NO API ─────────────────────────────── */
+  .no-api-notice {
+    background: rgba(199,70,52,.07);
+    border: 1px solid var(--oracle-red-dim);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    font-size: 13px; color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+  .no-api-notice strong { color: var(--oracle-red); }
+
+  /* ── RESPONSIVE ─────────────────────────────── */
+  @media (max-width: 900px) {
+    .app-layout { grid-template-columns: 1fr; }
+    .sidebar {
+      position: static; height: auto;
+      display: flex; flex-wrap: wrap; gap: 4px;
+      padding: 12px;
+    }
+    .sidebar-label { display: none; }
+    .sidebar-section { display: contents; }
+    .nav-item {
+      border-left: none; border-radius: 6px;
+      border-bottom: 2px solid transparent;
+      padding: 8px 12px; font-size: 12px;
+    }
+    .nav-item.active { border-bottom-color: var(--oracle-red); background: rgba(199,70,52,.07); }
+    .main { padding: 20px 16px; }
+    .app-header { padding: 16px 20px; }
+    .cheat-grid, .values-grid, .stories-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
-<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
 
-<div class="container">
-  <div class="eyebrow">Your personal operating system</div>
-  <h1>The 7-Pillar<br><em>Mirror Script</em></h1>
-  <p class="subtitle">Human-quality voices via ElevenLabs · AI-generated fresh scripts · Speak it daily.</p>
-
-  <!-- API KEY -->
-  <div class="api-setup" id="api-setup">
-    <div class="api-header">
-      <div class="api-title">ElevenLabs — Human voices</div>
-      <div class="api-status"><div class="status-dot" id="status-dot"></div><span id="status-text">Not connected</span></div>
-    </div>
-    <div class="api-row">
-      <input class="api-input" id="el-key" type="password" placeholder="Paste your ElevenLabs API key here…" autocomplete="off">
-      <button class="api-btn" onclick="connectElevenLabs()">Connect</button>
-    </div>
-    <div class="api-note">
-      Free account → <a href="https://elevenlabs.io" target="_blank">elevenlabs.io</a> → Profile → API Keys → Create Key.
-      <strong style="color:var(--text)">10,000 free characters/month</strong> — enough for ~30 daily sessions.
-      Your key is saved in this browser automatically after connecting. On new devices, paste it once and it saves again.
-      <span id="saved-indicator" style="display:none;color:var(--green)">✓ Key saved in this browser</span>
+<header class="app-header">
+  <div class="header-left">
+    <div class="oracle-badge">O</div>
+    <div>
+      <div class="header-title">OCI Interview Prep — Adrian Fuller</div>
+      <div class="header-sub">Sr. Director / VP · All OCI Roles · Nashville TN</div>
     </div>
   </div>
+  <div class="api-status">
+    <div class="api-dot" id="apiDot"></div>
+    <span id="apiLabel">ElevenLabs: No Key</span>
+  </div>
+</header>
 
-  <!-- VOICE PICKER -->
-  <div class="voice-panel" id="voice-panel">
-    <div class="voice-panel-title">Choose your voice</div>
-    <div class="voice-grid" id="voice-grid">
-      <div style="color:var(--muted);font-size:13px;grid-column:1/-1">Connect ElevenLabs above to load voices</div>
-    </div>
-    <div class="settings-row">
-      <div class="setting-group">
-        <span class="setting-label">Stability — <span id="stab-val">0.5</span></span>
-        <input type="range" id="stability" min="0" max="1" step="0.05" value="0.5" oninput="document.getElementById('stab-val').textContent=this.value">
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Prepare</div>
+      <div class="nav-item active" onclick="showSection('overview')">
+        <span class="nav-icon">🏠</span> Overview
       </div>
-      <div class="setting-group">
-        <span class="setting-label">Similarity — <span id="sim-val">0.75</span></span>
-        <input type="range" id="similarity" min="0" max="1" step="0.05" value="0.75" oninput="document.getElementById('sim-val').textContent=this.value">
+      <div class="nav-item" onclick="showSection('process')">
+        <span class="nav-icon">🔄</span> Interview Process
       </div>
-      <div class="setting-group">
-        <span class="setting-label">Style — <span id="style-val">0.3</span></span>
-        <input type="range" id="style" min="0" max="1" step="0.05" value="0.3" oninput="document.getElementById('style-val').textContent=this.value">
+      <div class="nav-item" onclick="showSection('values')">
+        <span class="nav-icon">🎯</span> OCI Values
+      </div>
+      <div class="nav-item" onclick="showSection('stories')">
+        <span class="nav-icon">⭐</span> Your Key Stories
       </div>
     </div>
-  </div>
-
-  <!-- MODE -->
-  <div class="mode-row">
-    <button class="mode-btn active" onclick="setMode('morning',this)">Morning</button>
-    <button class="mode-btn" onclick="setMode('evening',this)">Evening</button>
-  </div>
-
-  <!-- MASTER PLAY -->
-  <button class="master-play" id="master-btn" onclick="toggleMaster()">
-    <div class="play-icon" id="master-icon">
-      <svg viewBox="0 0 16 16" fill="#0a0a0f"><polygon points="4,2 14,8 4,14"/></svg>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Questions</div>
+      <div class="nav-item" onclick="showSection('behavioral')">
+        <span class="nav-icon">🧠</span> Behavioral (STAR)
+        <span class="nav-count">18</span>
+      </div>
+      <div class="nav-item" onclick="showSection('strategic')">
+        <span class="nav-icon">📐</span> Strategic Leadership
+        <span class="nav-count">12</span>
+      </div>
+      <div class="nav-item" onclick="showSection('technical')">
+        <span class="nav-icon">⚙️</span> Technical / Architecture
+        <span class="nav-count">14</span>
+      </div>
+      <div class="nav-item" onclick="showSection('situational')">
+        <span class="nav-icon">🎭</span> Situational / Hard
+        <span class="nav-count">10</span>
+      </div>
+      <div class="nav-item" onclick="showSection('oci')">
+        <span class="nav-icon">☁️</span> OCI Cheat Sheet
+      </div>
     </div>
-    <span id="master-label">Play full script aloud</span>
-    <div class="waveform" id="waveform">
-      <div class="wave-bar" style="--dur:.6s;--h:18px"></div>
-      <div class="wave-bar" style="--dur:.9s;--h:14px"></div>
-      <div class="wave-bar" style="--dur:.7s;--h:22px"></div>
-      <div class="wave-bar" style="--dur:1.1s;--h:10px"></div>
-      <div class="wave-bar" style="--dur:.8s;--h:20px"></div>
-      <div class="wave-bar" style="--dur:.65s;--h:16px"></div>
-      <div class="wave-bar" style="--dur:.95s;--h:12px"></div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Audio</div>
+      <div class="nav-item" onclick="showSection('setup')">
+        <span class="nav-icon">🔑</span> ElevenLabs Setup
+      </div>
     </div>
-    <div class="prog-wrap"><div class="prog-fill" id="master-progress"></div></div>
-  </button>
+  </nav>
 
-  <div class="pillars" id="pillars-container"></div>
+  <!-- MAIN -->
+  <main class="main" id="mainContent">
 
-  <div class="footer-note">
-    Speak slowly. Maintain eye contact with your reflection.<br>
-    Let each line land before moving to the next.<br>
-    <strong style="color:var(--gold)">This is not performance. This is reprogramming.</strong>
-  </div>
+    <!-- ══════════════════════════════════ OVERVIEW ══ -->
+    <section id="s-overview">
+      <div class="section-header">
+        <div class="section-eyebrow">Mission Control</div>
+        <div class="section-title">Your Oracle OCI Interview HQ</div>
+        <div class="section-desc">Full prep for all OCI roles: Sr. Director Software Development (329429), OCI Networking Sr. Director (325646), and Distributed Cloud / Strategic Customers. Read, practice, and listen via ElevenLabs voice.</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:28px;">
+        <div class="cheat-card" style="--accent:var(--oracle-red);border-top:3px solid var(--oracle-red);">
+          <div class="story-metric">54</div>
+          <div class="story-sub">Total questions across all sections</div>
+        </div>
+        <div class="cheat-card" style="border-top:3px solid var(--gold);">
+          <div class="story-metric">7</div>
+          <div class="story-sub">OCI Core Values to demonstrate</div>
+        </div>
+        <div class="cheat-card" style="border-top:3px solid var(--teal);">
+          <div class="story-metric">5–6</div>
+          <div class="story-sub">Loop interviews + Bartender round</div>
+        </div>
+        <div class="cheat-card" style="border-top:3px solid var(--green);">
+          <div class="story-metric">30+</div>
+          <div class="story-sub">Years of experience to draw from</div>
+        </div>
+      </div>
+
+      <div class="setup-box">
+        <div class="setup-title">⚡ Quick Start</div>
+        <ol style="font-size:14px;color:var(--text-muted);padding-left:20px;line-height:2;">
+          <li>Review <strong style="color:var(--text)">OCI Values</strong> — every behavioral answer should map to one</li>
+          <li>Load your <strong style="color:var(--text)">Key Stories</strong> — the 6 master narratives that cover 80% of questions</li>
+          <li>Practice <strong style="color:var(--text)">Behavioral questions</strong> — use STAR format, 3–4 min each</li>
+          <li>Study the <strong style="color:var(--text)">OCI Cheat Sheet</strong> — VCN, NLB, IAM, Regions, Fault Domains</li>
+          <li>Add your <strong style="color:var(--text)">ElevenLabs API key</strong> to listen while on the go</li>
+        </ol>
+      </div>
+
+      <div class="setup-box" style="border-color:var(--oracle-red-dim);background:rgba(199,70,52,.04);">
+        <div class="setup-title">🎯 The Bartender Round (Oracle's Bar Raiser)</div>
+        <div style="font-size:14px;color:var(--text-muted);line-height:1.7;">
+          Oracle uses a <strong style="color:var(--text)">"Bartender"</strong> — a senior engineer or director from outside your hiring team who holds the hiring bar. They have near-veto power. Expect a mix of deep behavioral questions, light system design, and culture-fit probing. They want to know if you raise the bar, not just clear it.<br><br>
+          <strong style="color:var(--oracle-red)">Key insight:</strong> The Bartender is often an ex-Amazon engineer. Prepare as if you're doing an Amazon bar-raiser: have concrete STAR stories ready, don't generalize, use numbers, and show you're someone who builds long-term value for the organization — not just the team.
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ INTERVIEW PROCESS ══ -->
+    <section id="s-process" style="display:none;">
+      <div class="section-header">
+        <div class="section-eyebrow">Interview Process</div>
+        <div class="section-title">The OCI Loop — What to Expect</div>
+        <div class="section-desc">Sr. Director (M5) roles typically run 5–6 loop interviews across 1–2 days plus a Bartender round. Timeline: 33–60 days from application to offer.</div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot">1</div>
+          <div class="timeline-content">
+            <div class="timeline-title">Recruiter Screen (30 min)</div>
+            <div class="timeline-body">Background check, compensation alignment, high-level experience walkthrough. Be ready with your 90-second career arc. Know your target comp range ($250K–$400K OTE for M5). They will ask "why Oracle, why OCI, why now."</div>
+            <div class="timeline-tags">
+              <span class="t-tag">Phone</span><span class="t-tag">30 min</span><span class="t-tag">Non-technical</span>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">2</div>
+          <div class="timeline-content">
+            <div class="timeline-title">Hiring Manager Deep Dive (60 min)</div>
+            <div class="timeline-body">Your primary advocate — and your toughest evaluator. Expect deep dives on: how you built organizations, your technical depth on distributed systems, how you handle competing priorities, and a system design or architecture conversation. Also: "Describe a failure and what you learned." Come ready with 3 stories that prove full lifecycle ownership.</div>
+            <div class="timeline-tags">
+              <span class="t-tag">Zoom/Onsite</span><span class="t-tag">60 min</span><span class="t-tag">Behavioral + Technical</span>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">3</div>
+          <div class="timeline-content">
+            <div class="timeline-title">Loop — Peer Director / Principal Engineer (×2–3, 45–60 min each)</div>
+            <div class="timeline-body">Each interviewer owns a dimension: (a) org design & talent, (b) system architecture, (c) cross-functional execution. They may overlap. Focus on quantified outcomes. "Tell me about a time you scaled an engineering org" is almost guaranteed. One round may include light system design whiteboarding (distributed caching, high-availability networking, or data path design).</div>
+            <div class="timeline-tags">
+              <span class="t-tag">Onsite Loop</span><span class="t-tag">45–60 min</span><span class="t-tag">Mixed</span>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">4</div>
+          <div class="timeline-content">
+            <div class="timeline-title">Bartender / Bar Raiser Round (60 min)</div>
+            <div class="timeline-body">Senior person from outside your team. Mostly behavioral with optional architecture probing. They're testing: Would this person raise our overall engineering bar? Can they operate at VP level already? Focus on breadth and judgment. Have your 3 best STAR answers ready. This person can veto the hire — treat them as the most important interviewer.</div>
+            <div class="timeline-tags">
+              <span class="t-tag">Critical</span><span class="t-tag">60 min</span><span class="t-tag">Culture + Bar</span>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">5</div>
+          <div class="timeline-content">
+            <div class="timeline-title">VP / SVP Sponsor (30–45 min, sometimes)</div>
+            <div class="timeline-body">For M5 roles, a VP or SVP may conduct a final conversation — less a formal interview, more an executive alignment check. They want to know you can represent the org externally, communicate at board level, and drive cross-org change. Have your "Why Oracle, why OCI, what I bring that nobody else does" answer crisp and compelling.</div>
+            <div class="timeline-tags">
+              <span class="t-tag">Executive</span><span class="t-tag">30–45 min</span><span class="t-tag">Strategic Fit</span>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">✓</div>
+          <div class="timeline-content">
+            <div class="timeline-title">Debrief → Offer (1–3 weeks post-loop)</div>
+            <div class="timeline-body">Oracle's debrief can take 1–3 weeks. Silence does not mean rejection. Follow up at 1 week if no contact. Salary ranges for M5 (Sr. Director): $141K–$338K base + equity + bonus (total OTE typically $300K–$450K for senior Nashville/remote roles). Be prepared for leveling conversation — OCI sometimes down-levels and re-offers.</div>
+            <div class="timeline-tags">
+              <span class="t-tag">1–3 weeks</span><span class="t-tag">Negotiation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════ VALUES ══ -->
+    <section id="s-values" style="display:none;">
+      <div class="section-header">
+        <div class="section-eyebrow">Cultural Foundation</div>
+        <div class="section-title">OCI's 7 Core Values</div>
+        <div class="section-desc">Every behavioral question is scored against these values. Map each STAR story to at least one. The official OCI prep pack says: "Align your examples with Oracle's core values."</div>
+      </div>
+      <div class="values-grid">
+        <div class="value-card" style="--accent:#c74634;">
+          <div class="value-name">🥇 Customers First</div>
+          <div class="value-desc">Every decision starts with customer impact. When talking about platform decisions, always tie back to customer availability, trust, and experience.</div>
+        </div>
+        <div class="value-card" style="--accent:#e8a923;">
+          <div class="value-name">⚡ Act Now and Iterate</div>
+          <div class="value-desc">Bias for action over analysis paralysis. Show examples of moving fast, shipping, learning, and improving — not waiting for perfection.</div>
+        </div>
+        <div class="value-card" style="--accent:#00b5c8;">
+          <div class="value-name">🙏 Own Without Ego</div>
+          <div class="value-desc">Take full accountability. Credit the team, own the failures. Interviewers at OCI explicitly look for leaders who don't deflect.</div>
+        </div>
+        <div class="value-card" style="--accent:#6fb3ff;">
+          <div class="value-name">🧱 Nail the Basics</div>
+          <div class="value-desc">Simple, reliable systems. Operational excellence. Get the fundamentals right before innovating. Show respect for foundational engineering discipline.</div>
+        </div>
+        <div class="value-card" style="--accent:#a78bfa;">
+          <div class="value-name">🔄 Expect and Embrace Change</div>
+          <div class="value-desc">OCI is growing fast. Show you thrive in ambiguity, adapt strategy mid-flight, and build organizations that absorb rapid change without losing quality.</div>
+        </div>
+        <div class="value-card" style="--accent:#22c55e;">
+          <div class="value-name">🤝 Innovate Together</div>
+          <div class="value-desc">Cross-functional collaboration. Building with, not alongside, adjacent teams. Show that your best outcomes came from true partnership.</div>
+        </div>
+        <div class="value-card" style="--accent:#f97316;">
+          <div class="value-name">💬 Challenge Ideas, Champion Execution</div>
+          <div class="value-desc">Debate hard on decisions, then execute with full commitment once aligned. Show the "disagree and commit" pattern from your real experience.</div>
+        </div>
+      </div>
+
+      <div class="setup-box">
+        <div class="setup-title">🗺️ Your Story → Value Map</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:8px;">
+          <div style="font-size:13px;color:var(--text-muted);line-height:1.6;">
+            <strong style="color:var(--teal)">UBS Platform Build (Greenfield)</strong><br>
+            → Customers First + Act Now + Nail the Basics
+          </div>
+          <div style="font-size:13px;color:var(--text-muted);line-height:1.6;">
+            <strong style="color:var(--teal)">SRE Org 0→300 Engineers</strong><br>
+            → Own Without Ego + Innovate Together + Embrace Change
+          </div>
+          <div style="font-size:13px;color:var(--text-muted);line-height:1.6;">
+            <strong style="color:var(--teal)">87% Failure Reduction (Asurion)</strong><br>
+            → Customers First + Nail the Basics + Act Now
+          </div>
+          <div style="font-size:13px;color:var(--text-muted);line-height:1.6;">
+            <strong style="color:var(--teal)">Regulatory Review Closure</strong><br>
+            → Own Without Ego + Challenge Ideas + Nail the Basics
+          </div>
+          <div style="font-size:13px;color:var(--text-muted);line-height:1.6;">
+            <strong style="color:var(--teal)">Vendor Governance / SLA Recovery</strong><br>
+            → Customers First + Challenge Ideas + Champion Execution
+          </div>
+          <div style="font-size:13px;color:var(--text-muted);line-height:1.6;">
+            <strong style="color:var(--teal)">AI & Data Mesh Program</strong><br>
+            → Act Now + Innovate Together + Embrace Change
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════ STORIES ══ -->
+    <section id="s-stories" style="display:none;">
+      <div class="section-header">
+        <div class="section-eyebrow">Master Narratives</div>
+        <div class="section-title">Your 6 Key STAR Stories</div>
+        <div class="section-desc">These 6 stories cover 80%+ of all OCI behavioral and strategic questions. Know each one cold. Each is designed to be adapted for multiple question types.</div>
+      </div>
+
+      <div class="stories-grid" id="storiesGrid"></div>
+    </section>
+
+    <!-- ══════════════════════════════ BEHAVIORAL ══ -->
+    <section id="s-behavioral" style="display:none;">
+      <div class="section-header">
+        <div class="section-eyebrow">STAR Format Required</div>
+        <div class="section-title">Behavioral Questions</div>
+        <div class="section-desc">All behavioral answers must use STAR. Target 3–4 minutes per answer. Always end with a quantified result. Map to an OCI value.</div>
+      </div>
+      <div id="tts-no-api-b" class="no-api-notice" style="display:none;">
+        <strong>ElevenLabs not configured.</strong> Go to ElevenLabs Setup to add your API key and listen to answers while on the go.
+      </div>
+      <div class="play-all-bar">
+        <button class="play-all-btn" id="playAllBBtn" onclick="playAllSection('behavioral')" disabled>▶ Play All Answers</button>
+        <div class="play-all-info"><strong>18 questions</strong> · Click ▶ on any answer to hear it read aloud</div>
+      </div>
+      <div class="qa-grid" id="qa-behavioral"></div>
+    </section>
+
+    <!-- ══════════════════════════════ STRATEGIC ══ -->
+    <section id="s-strategic" style="display:none;">
+      <div class="section-header">
+        <div class="section-eyebrow">Leadership Depth</div>
+        <div class="section-title">Strategic Leadership Questions</div>
+        <div class="section-desc">These focus on org design, roadmap ownership, executive influence, and cross-functional execution — core to the M5 Sr. Director level.</div>
+      </div>
+      <div class="play-all-bar">
+        <button class="play-all-btn" id="playAllSBtn" onclick="playAllSection('strategic')" disabled>▶ Play All Answers</button>
+        <div class="play-all-info"><strong>12 questions</strong> · Strategic leadership, org design, executive communication</div>
+      </div>
+      <div class="qa-grid" id="qa-strategic"></div>
+    </section>
+
+    <!-- ══════════════════════════════ TECHNICAL ══ -->
+    <section id="s-technical" style="display:none;">
+      <div class="section-header">
+        <div class="section-eyebrow">Architecture & Systems</div>
+        <div class="section-title">Technical / Architecture Questions</div>
+        <div class="section-desc">OCI expects Sr. Directors to have genuine technical depth. These questions assess distributed systems, networking, availability, and OCI-specific services.</div>
+      </div>
+      <div class="play-all-bar">
+        <button class="play-all-btn" id="playAllTBtn" onclick="playAllSection('technical')" disabled>▶ Play All Answers</button>
+        <div class="play-all-info"><strong>14 questions</strong> · Distributed systems · OCI services · High availability</div>
+      </div>
+      <div class="qa-grid" id="qa-technical"></div>
+    </section>
+
+    <!-- ══════════════════════════════ SITUATIONAL ══ -->
+    <section id="s-situational" style="display:none;">
+      <div class="section-header">
+        <div class="section-eyebrow">Hard Scenarios</div>
+        <div class="section-title">Situational & Hard Questions</div>
+        <div class="section-desc">These are the questions that trip up most candidates. Conflict, failure, pushback, ambiguity. Prepare these with maximum honesty and specificity.</div>
+      </div>
+      <div class="play-all-bar">
+        <button class="play-all-btn" id="playAllSitBtn" onclick="playAllSection('situational')" disabled>▶ Play All Answers</button>
+        <div class="play-all-info"><strong>10 questions</strong> · Conflict · Failure · Pushback · Ambiguity</div>
+      </div>
+      <div class="qa-grid" id="qa-situational"></div>
+    </section>
+
+    <!-- ══════════════════════════════ OCI CHEAT SHEET ══ -->
+    <section id="s-oci" style="display:none;">
+      <div class="section-header">
+        <div class="section-eyebrow">Technical Reference</div>
+        <div class="section-title">OCI Cheat Sheet</div>
+        <div class="section-desc">The key OCI concepts a Sr. Director is expected to know. Not deep engineering — but leadership-level fluency. Know these cold.</div>
+      </div>
+      <div class="cheat-grid" id="ociCheatGrid"></div>
+    </section>
+
+    <!-- ══════════════════════════════ SETUP ══ -->
+    <section id="s-setup" style="display:none;">
+      <div class="section-header">
+        <div class="section-eyebrow">Voice Training</div>
+        <div class="section-title">ElevenLabs Setup</div>
+        <div class="section-desc">Add your ElevenLabs API key to enable voice playback of all questions and answers. Perfect for listening while commuting, exercising, or reviewing.</div>
+      </div>
+
+      <div class="setup-box">
+        <div class="setup-title">🔑 API Key Configuration</div>
+        <p style="font-size:14px;color:var(--text-muted);margin-bottom:4px;">Enter your ElevenLabs API key below. It is stored in <code style="font-family:var(--font-mono);font-size:12px;background:var(--surface2);padding:1px 5px;border-radius:3px;">sessionStorage</code> only — never sent anywhere except ElevenLabs.</p>
+        <div class="setup-input-row">
+          <input class="setup-input" type="password" id="apiKeyInput" placeholder="sk_...your_elevenlabs_api_key"/>
+          <button class="setup-save" onclick="saveApiKey()">Save Key</button>
+        </div>
+        <div class="setup-note">
+          Get your key at <a href="https://elevenlabs.io" target="_blank">elevenlabs.io</a> → Profile → API Key.<br>
+          Free tier includes ~10,000 characters/month. Each answer is ~400–800 chars. You'll get ~15–25 full answers on free tier per month.<br><br>
+          <strong>For Vercel deployment:</strong> Set <code>VITE_ELEVENLABS_API_KEY</code> as an Environment Variable in your Vercel project settings. The app reads it automatically.
+        </div>
+      </div>
+
+      <div class="setup-box">
+        <div class="setup-title">🚀 Deploy to Vercel (GitHub)</div>
+        <ol style="font-size:14px;color:var(--text-muted);padding-left:20px;line-height:2.2;">
+          <li>Create a new GitHub repo and upload this <code style="font-family:var(--font-mono);font-size:12px;background:var(--surface2);padding:1px 5px;border-radius:3px;">index.html</code> file</li>
+          <li>Go to <a href="https://vercel.com" target="_blank" style="color:var(--teal);">vercel.com</a> → New Project → Import from GitHub</li>
+          <li>In Project Settings → Environment Variables, add:<br>
+            &nbsp;&nbsp;<code style="font-family:var(--font-mono);font-size:12px;background:var(--surface2);padding:1px 5px;border-radius:3px;">VITE_ELEVENLABS_API_KEY</code> = <em>your key</em>
+          </li>
+          <li>Deploy. Your prep app is live at <code style="font-family:var(--font-mono);font-size:12px;">your-project.vercel.app</code></li>
+          <li>Access from phone while commuting — listen to all answers hands-free</li>
+        </ol>
+        <div class="setup-note" style="margin-top:12px;">
+          Note: Since this is a plain HTML file (no build step), the Vercel env var won't be injected automatically. Add your key directly via the in-app input above for the simplest setup, or wrap the app in a minimal Vite/Next.js shell if you need server-side key injection.
+        </div>
+      </div>
+
+      <div class="setup-box">
+        <div class="setup-title">🎙️ Voice Selection</div>
+        <p style="font-size:14px;color:var(--text-muted);margin-bottom:12px;">Choosing voice ID — the app uses <strong style="color:var(--text)">Adam</strong> (professional male, good for executive content). Change <code style="font-family:var(--font-mono);font-size:12px;background:var(--surface2);padding:1px 5px;border-radius:3px;">VOICE_ID</code> in the script below to use your own cloned voice from ElevenLabs.</div>
+        <div style="background:var(--surface2);border-radius:8px;padding:14px;font-family:var(--font-mono);font-size:12px;color:var(--gold);">
+          Adam: <span style="color:var(--teal);">pNInz6obpgDQGcFmaJgB</span><br>
+          Rachel: <span style="color:var(--teal);">21m00Tcm4TlvDq8ikWAM</span><br>
+          Josh: <span style="color:var(--teal);">TxGEqnHWrfWFTfGW9XjX</span><br>
+          Arnold: <span style="color:var(--teal);">VR6AewLTigWG4xSOukaG</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
 </div>
 
 <script>
-const pillars = [
-  { num:'01', name:'Body & physical vitality', tag:'Workout drive', color:'#c4622d',
-    morning:`I am someone who moves their body every single day. My body is not a burden — it is the most powerful machine I will ever own, and I invest in it daily. When I feel resistance to training, I recognize it as the old version of me trying to stay comfortable. I choose discomfort. I choose to show up. Today I will move, and I will feel the energy that comes only from honoring this commitment to myself.`,
-    evening:`Today I moved my body and honored my commitment to myself. Every rep, every step was a vote cast for the person I am becoming. My discipline today released dopamine, built my brain, lowered my cortisol, and made me stronger in ways I cannot yet fully see. I am proud of this body. I trust this process.`,
-    note:'Brain hack: speaking about movement activates similar neural pathways to physical movement itself.' },
-  { num:'02', name:'Intelligence & mastery', tag:'Sharp mind', color:'#5b4a8a',
-    morning:`My mind grows every day. Intelligence is not fixed — it is a skill I am actively building. Today I will learn something I did not know yesterday. I ask deeper questions, listen more carefully, and connect ideas in ways that surprise even me. I have a hungry, fast, elastic mind. I retain what I learn. I apply what I know. I am becoming someone whose thinking is worth paying for.`,
-    evening:`Today my brain grew. I fed it something new and pushed it to make connections. What I learned today is being encoded into long-term memory as I sleep tonight. By morning it will be part of me — permanently wired in. My mind is sharper tonight than it was this morning.`,
-    note:'Stating learning intentions activates the hippocampus for enhanced encoding — backed by memory research.' },
-  { num:'03', name:'Self-worth & inner authority', tag:'Unshakeable core', color:'#2d6b5e',
-    morning:`I am enough. My worth is not conditional on achievement. I am allowed to take up space. I am allowed to have high standards for how I am treated. I do not need approval to feel good about myself — I am my own source of validation. I see my value clearly, and I act from that place: not from fear, not from lack, but from quiet, grounded certainty.`,
-    evening:`Today I showed up as myself — fully, without apology. I notice the moments I showed up with confidence, the moments I held my ground, the moments I was kind to myself when I stumbled. These are evidence. My brain is building a new self-model based on this evidence, and that model is someone worthy of respect, love, and success.`,
-    note:'Self-compassion research shows this quiets the amygdala\'s threat response — the neurological root of low self-worth.' },
-  { num:'04', name:'Attractiveness & desirability', tag:'Magnetic presence', color:'#185fa5',
-    morning:`I am physically compelling and deeply attractive — not because I am perfect, but because I am present, alive, and fully inhabiting my body. I carry myself with ease. I make eye contact with warmth and intention. I move slowly and deliberately. My energy is clean, calm, and people feel good around me. I invest in my appearance because I respect myself, and that respect is visible.`,
-    evening:`Today I was present. I was seen. I moved through the world as someone who knows their own value, and people responded to that. Attractiveness is a daily practice of embodiment, confidence, and care. Tonight I rest knowing I showed up as someone worth noticing.`,
-    note:'Research shows presence, posture, and vocal quality outweigh features. All trainable neural patterns.' },
-  { num:'05', name:'Wealth & financial power', tag:'Abundance mindset', color:'#8a6a20',
-    morning:`I attract wealth because I create genuine value. Money flows toward people who solve problems, and I am a problem-solver. Today I will look for one way to create more value than I capture. I understand money — how it moves, how it compounds, how it rewards patience. I am building wealth systematically and intelligently. Abundance is my natural state.`,
-    evening:`Today I moved closer to financial freedom. Whether I learned something about money, made a smart decision, created value, or simply saved what I earned — I moved in the right direction. Wealth is the accumulation of right actions taken consistently over time. I am that consistent person.`,
-    note:'The Reticular Activating System filters reality based on stated values — declaring wealth as a priority trains it to surface relevant opportunities.' },
-  { num:'06', name:'People magnetism', tag:'Deep connection', color:'#993556',
-    morning:`People are drawn to me because I make them feel genuinely seen. Today I will give someone my full, undivided attention and ask the follow-up question that shows I was truly listening. I do not need to be the most interesting person in the room — I make others feel like they are. I am warm, present, and memorable.`,
-    evening:`Today I connected. I listened more than I spoke. I noticed something specific about someone and let them know I noticed. These small acts of genuine attention create the bonds that change lives — mine and theirs. I am building a network of people who trust me, value me, and want me in their corner.`,
-    note:'Oxytocin releases when people feel truly heard. You become neurologically associated with that good feeling.' },
-  { num:'07', name:'Silver tongue & credibility', tag:'Precision & persuasion', color:'#0f6e56',
-    morning:`My words carry weight. I speak with precision and purpose — I never use ten words when five will do. Today I will pause before I speak, choose my words with care, and let silence work for me. I am deeply credible because I know more than I show. I tell stories that move people. I make truth irresistible.`,
-    evening:`Today my words had impact. I spoke with intention. I listened for what was really being said beneath the surface and responded to that. I am building a reputation as someone whose word means something, whose knowledge runs deep, and whose communication leaves people changed.`,
-    note:'Deliberate speech rehearsal activates Broca\'s area and the motor cortex — wiring neural pathways for powerful communication.' }
-];
-
-let elKey = '', selectedVoiceId = '', availableVoices = [];
-let currentMode = 'morning', isMasterPlaying = false, masterIndex = 0;
+// ═══════════════════════════════════════════════════════════════════════════════
+// CONFIG
+// ═══════════════════════════════════════════════════════════════════════════════
+const VOICE_ID = 'pNInz6obpgDQGcFmaJgB'; // Adam — change to your cloned voice
+let elevenLabsKey = sessionStorage.getItem('el_key') || '';
 let currentAudio = null;
-const scriptVersions = {};
-pillars.forEach((_, i) => { scriptVersions[i] = { morning: 1, evening: 1 }; });
+let isPlaying = false;
 
-const LS_KEY = 'mirror_el_key';
-const LS_VOICE = 'mirror_el_voice';
-const VERCEL_KEY = '%%ELEVENLABS_API_KEY%%';
-
-function getStoredKey() {
-  if (VERCEL_KEY && !VERCEL_KEY.startsWith('%%')) return VERCEL_KEY;
-  try { return localStorage.getItem(LS_KEY) || ''; } catch(e) { return ''; }
-}
-function saveKey(key) { try { localStorage.setItem(LS_KEY, key); } catch(e) {} }
-function getStoredVoice() { try { return localStorage.getItem(LS_VOICE) || ''; } catch(e) { return ''; } }
-function saveVoice(id) { try { localStorage.setItem(LS_VOICE, id); } catch(e) {} }
-
-const DEFAULT_VOICES = [
-  { voice_id: 'pNInz6obpgDQGcFmaJgB', name: 'Adam', labels: { description: 'Deep, authoritative' } },
-  { voice_id: 'yoZ06aMxZJJ28mfd3POQ', name: 'Sam', labels: { description: 'Confident, warm' } },
-  { voice_id: 'AZnzlk1XvdvUeBnXmlld', name: 'Domi', labels: { description: 'Strong, expressive' } },
-  { voice_id: 'EXAVITQu4vr4xnSDxMaL', name: 'Bella', labels: { description: 'Soft, soothing' } },
-  { voice_id: 'MF3mGyEYCl7XYWbV9V6O', name: 'Elli', labels: { description: 'Bright, clear' } },
-  { voice_id: 'TxGEqnHWrfWFTfGW9XjX', name: 'Josh', labels: { description: 'Young, dynamic' } },
-  { voice_id: 'VR6AewLTigWG4xSOukaG', name: 'Arnold', labels: { description: 'Crisp, focused' } },
-  { voice_id: 'onwK4e9ZLuTAKqWW03F9', name: 'Daniel', labels: { description: 'British, refined' } },
-];
-
-async function connectElevenLabs(keyOverride) {
-  const key = keyOverride || document.getElementById('el-key').value.trim();
-  if (!key) return;
-  setStatus('loading', 'Connecting…');
-  try {
-    const res = await fetch('https://api.elevenlabs.io/v1/voices', {
-      headers: { 'xi-api-key': key }
-    });
-    if (!res.ok) throw new Error('Invalid key');
-    const data = await res.json();
-    elKey = key;
-    saveKey(key);
-    availableVoices = data.voices || DEFAULT_VOICES;
-    setStatus('connected', 'Connected ✓');
-    document.getElementById('api-setup').classList.add('connected');
-    const ind = document.getElementById('saved-indicator');
-    if (ind) ind.style.display = 'inline';
-    renderVoices(availableVoices);
-  } catch(e) {
-    setStatus('error', 'Invalid key — try again');
-  }
-}
-
-async function autoConnect() {
-  const key = getStoredKey();
-  if (!key) return;
-  const input = document.getElementById('el-key');
-  if (input) input.value = key;
-  await connectElevenLabs(key);
-}
-
-autoConnect();
-
-function setStatus(state, text) {
-  const dot = document.getElementById('status-dot');
-  const label = document.getElementById('status-text');
-  dot.className = 'status-dot' + (state === 'connected' ? ' connected' : state === 'error' ? ' error' : '');
-  label.textContent = text;
-}
-
-function renderVoices(voices) {
-  const grid = document.getElementById('voice-grid');
-  grid.innerHTML = '';
-  const toShow = voices.slice(0, 12);
-  toShow.forEach(v => {
-    const desc = v.labels?.description || v.labels?.accent || v.category || '';
-    const chip = document.createElement('div');
-    chip.className = 'voice-chip' + (selectedVoiceId === v.voice_id ? ' selected' : '');
-    chip.id = 'vc-' + v.voice_id;
-    chip.innerHTML = `
-      <div class="voice-chip-name">${v.name}</div>
-      <div class="voice-chip-desc">${desc}</div>
-      <div class="voice-chip-play" onclick="event.stopPropagation(); previewVoice('${v.voice_id}','${v.name}')">▶ Preview</div>`;
-    chip.onclick = () => selectVoice(v.voice_id);
-    grid.appendChild(chip);
+function updateApiStatus() {
+  const dot = document.getElementById('apiDot');
+  const label = document.getElementById('apiLabel');
+  const hasKey = !!elevenLabsKey;
+  dot.className = 'api-dot' + (hasKey ? ' active' : '');
+  label.textContent = hasKey ? 'ElevenLabs: Ready ✓' : 'ElevenLabs: No Key';
+  // enable play all buttons
+  ['playAllBBtn','playAllSBtn','playAllTBtn','playAllSitBtn'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.disabled = !hasKey;
   });
-  const savedVoice = getStoredVoice();
-  if (!selectedVoiceId && savedVoice) selectedVoiceId = savedVoice;
-  if (!selectedVoiceId && toShow.length) selectVoice(toShow[0].voice_id);
-  else if (selectedVoiceId) selectVoice(selectedVoiceId);
+  document.querySelectorAll('.tts-btn').forEach(b => b.disabled = !hasKey);
+  const noApi = document.getElementById('tts-no-api-b');
+  if (noApi) noApi.style.display = hasKey ? 'none' : 'block';
 }
 
-function selectVoice(id) {
-  selectedVoiceId = id;
-  saveVoice(id);
-  document.querySelectorAll('.voice-chip').forEach(c => c.classList.remove('selected'));
-  const el = document.getElementById('vc-' + id);
-  if (el) el.classList.add('selected');
+function saveApiKey() {
+  const val = document.getElementById('apiKeyInput').value.trim();
+  if (!val) return;
+  elevenLabsKey = val;
+  sessionStorage.setItem('el_key', val);
+  updateApiStatus();
+  alert('API key saved! Voice playback is now enabled.');
 }
 
-async function previewVoice(voiceId, name) {
-  if (!elKey) { alert('Connect your ElevenLabs key first.'); return; }
-  const text = `Hello, I am ${name}. I am here to help you reprogram your mind for greatness.`;
-  await speakWithElevenLabs(text, voiceId);
-}
+async function speakText(text, btn) {
+  if (!elevenLabsKey) { alert('Add your ElevenLabs key in the Setup section.'); return; }
+  if (isPlaying && currentAudio) { currentAudio.pause(); currentAudio = null; isPlaying = false; if(btn){btn.textContent='▶ Listen'; btn.className = btn.className.replace(' playing','').replace(' loading','');} return; }
 
-async function speakWithElevenLabs(text, voiceId) {
-  if (!elKey) { fallbackSpeak(text); return; }
-  const vid = voiceId || selectedVoiceId;
-  if (!vid) { fallbackSpeak(text); return; }
-
-  stopAudio();
+  if(btn){ btn.textContent = '⏳ Loading...'; btn.className += ' loading'; btn.disabled = true; }
 
   try {
-    const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${vid}`, {
+    const response = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${VOICE_ID}`, {
       method: 'POST',
-      headers: { 'xi-api-key': elKey, 'Content-Type': 'application/json' },
+      headers: {
+        'accept': 'audio/mpeg',
+        'content-type': 'application/json',
+        'xi-api-key': elevenLabsKey
+      },
       body: JSON.stringify({
-        text,
+        text: text,
         model_id: 'eleven_turbo_v2',
-        voice_settings: {
-          stability: parseFloat(document.getElementById('stability').value),
-          similarity_boost: parseFloat(document.getElementById('similarity').value),
-          style: parseFloat(document.getElementById('style').value),
-          use_speaker_boost: true
-        }
+        voice_settings: { stability: 0.5, similarity_boost: 0.8 }
       })
     });
-    if (!res.ok) throw new Error('ElevenLabs error');
-    const blob = await res.blob();
+    if (!response.ok) { throw new Error('ElevenLabs API error: ' + response.status); }
+    const arrayBuffer = await response.arrayBuffer();
+    const blob = new Blob([arrayBuffer], { type: 'audio/mpeg' });
     const url = URL.createObjectURL(blob);
     currentAudio = new Audio(url);
-    return new Promise(resolve => {
-      currentAudio.onended = () => { URL.revokeObjectURL(url); resolve(); };
-      currentAudio.onerror = () => { resolve(); };
-      currentAudio.play();
-    });
+    isPlaying = true;
+    if(btn){ btn.textContent = '⏹ Stop'; btn.className = btn.className.replace(' loading','') + ' playing'; btn.disabled = false; }
+    currentAudio.play();
+    currentAudio.onended = () => {
+      isPlaying = false; URL.revokeObjectURL(url);
+      if(btn){ btn.textContent = '▶ Listen'; btn.className = btn.className.replace(' playing',''); }
+    };
   } catch(e) {
-    fallbackSpeak(text);
+    console.error(e);
+    if(btn){ btn.textContent = '▶ Listen'; btn.className = btn.className.replace(' loading','').replace(' playing',''); btn.disabled = false; }
+    alert('TTS error: ' + e.message);
   }
 }
 
-function fallbackSpeak(text) {
-  const utt = new SpeechSynthesisUtterance(text);
-  utt.rate = 0.85;
-  speechSynthesis.speak(utt);
-}
-
-function stopAudio() {
-  if (currentAudio) { currentAudio.pause(); currentAudio = null; }
-  speechSynthesis.cancel();
-}
-
-function speakPillar(idx) {
-  const card = document.getElementById('card-' + idx);
-  const btn = document.getElementById('spk-' + idx);
-  const textEl = document.getElementById('text-' + idx);
-  if (!textEl) return;
-
-  if (btn.classList.contains('speaking')) {
-    stopAll(); return;
-  }
-
-  stopAll();
-  card.classList.add('speaking-card', 'expanded');
-  btn.classList.add('speaking');
-
-  speakWithElevenLabs(textEl.textContent).then(() => {
-    card.classList.remove('speaking-card');
-    btn.classList.remove('speaking');
-  });
-}
-
-function stopAll() {
-  stopAudio();
-  isMasterPlaying = false;
-  masterIndex = 0;
-  document.querySelectorAll('.pillar-card').forEach(c => c.classList.remove('speaking-card'));
-  document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking'));
-  updateMasterBtn(false);
-}
-
-async function toggleMaster() {
-  if (isMasterPlaying) { stopAll(); return; }
-  isMasterPlaying = true;
-  updateMasterBtn(true);
-  masterIndex = 0;
-
-  for (let i = 0; i < pillars.length; i++) {
-    if (!isMasterPlaying) break;
-    masterIndex = i;
-    document.getElementById('master-progress').style.width = ((i / pillars.length) * 100) + '%';
-
-    document.querySelectorAll('.pillar-card').forEach((c, j) => {
-      c.classList.toggle('speaking-card', j === i);
-      if (j === i) c.classList.add('expanded');
-      const b = c.querySelector('.speak-btn');
-      if (b) b.classList.toggle('speaking', j === i);
+async function playAllSection(section) {
+  const items = DATA[section];
+  if (!items) return;
+  for (const item of items) {
+    await new Promise(resolve => {
+      const text = item.q + '. ' + getPlainText(item);
+      const audio = new Audio();
+      fetch(`https://api.elevenlabs.io/v1/text-to-speech/${VOICE_ID}`, {
+        method: 'POST',
+        headers: { 'accept':'audio/mpeg','content-type':'application/json','xi-api-key': elevenLabsKey },
+        body: JSON.stringify({ text: text.substring(0,2500), model_id:'eleven_turbo_v2', voice_settings:{stability:0.5,similarity_boost:0.8} })
+      }).then(r => r.arrayBuffer()).then(buf => {
+        const blob = new Blob([buf],{type:'audio/mpeg'});
+        audio.src = URL.createObjectURL(blob);
+        audio.play();
+        audio.onended = resolve;
+      }).catch(resolve);
     });
-
-    const textEl = document.getElementById('text-' + i);
-    const text = textEl ? textEl.textContent : (currentMode === 'evening' ? pillars[i].evening : pillars[i].morning);
-    await speakWithElevenLabs(text);
-    await new Promise(r => setTimeout(r, 700));
-  }
-  stopAll();
-}
-
-function updateMasterBtn(playing) {
-  const icon = document.getElementById('master-icon');
-  const label = document.getElementById('master-label');
-  document.getElementById('waveform').classList.toggle('playing', playing);
-  document.getElementById('master-progress').style.width = '0%';
-  if (playing) {
-    icon.innerHTML = '<svg viewBox="0 0 16 16" fill="#0a0a0f"><rect x="3" y="2" width="4" height="12" rx="1"/><rect x="9" y="2" width="4" height="12" rx="1"/></svg>';
-    label.textContent = 'Speaking… tap to stop';
-  } else {
-    icon.innerHTML = '<svg viewBox="0 0 16 16" fill="#0a0a0f"><polygon points="4,2 14,8 4,14"/></svg>';
-    label.textContent = 'Play full script aloud';
   }
 }
 
-function setMode(mode, el) {
-  currentMode = mode;
-  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-  el.classList.add('active');
-  stopAll();
-  pillars.forEach((p, i) => {
-    const t = document.getElementById('text-' + i);
-    if (t) t.textContent = mode === 'evening' ? p.evening : p.morning;
-    const b = document.getElementById('badge-' + i);
-    if (b) b.textContent = 'v' + scriptVersions[i][mode];
-  });
+function getPlainText(item) {
+  if (item.star) {
+    return `Situation: ${item.star.S} Task: ${item.star.T} Action: ${item.star.A} Result: ${item.star.R}`;
+  }
+  return item.answer || '';
 }
 
-async function regenerateScript(idx) {
-  const p = pillars[idx];
-  const mode = currentMode;
-  const textEl = document.getElementById('text-' + idx);
-  const regenBtn = document.getElementById('regen-' + idx);
-  const badge = document.getElementById('badge-' + idx);
-  if (!textEl || !regenBtn) return;
+// ═══════════════════════════════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════════════════════════════
+function showSection(id) {
+  document.querySelectorAll('main section').forEach(s => s.style.display = 'none');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const target = document.getElementById('s-' + id);
+  if (target) target.style.display = 'block';
+  event.currentTarget.classList.add('active');
+  window.scrollTo(0,0);
+}
 
-  regenBtn.disabled = true;
-  regenBtn.classList.add('spinning');
-  textEl.classList.add('fading');
-  document.getElementById('card-' + idx).classList.add('expanded');
+function toggleQA(id) {
+  const q = document.getElementById('q-' + id);
+  const a = document.getElementById('a-' + id);
+  const ch = document.getElementById('ch-' + id);
+  const isOpen = a.classList.contains('open');
+  q.classList.toggle('open', !isOpen);
+  a.classList.toggle('open', !isOpen);
+  ch.classList.toggle('open', !isOpen);
+}
 
-  const prompt = `Write a fresh, powerful ${mode === 'evening' ? 'evening reflection' : 'morning intention'} affirmation script for a daily mirror practice.
+// ═══════════════════════════════════════════════════════════════════════════════
+// DATA — ALL QUESTIONS AND ANSWERS
+// ═══════════════════════════════════════════════════════════════════════════════
+const DATA = {
 
-Pillar: ${p.name} (${p.tag})
-Time: ${mode}
-
-Rules:
-- 4-6 sentences, first person ("I am", "I have", "I create")
-- Emotionally resonant, vivid, specific language
-- Subtly grounded in real psychology or neuroscience
-- Builds identity, not just motivation
-- Fresh angle — different metaphors from a standard affirmation
-- ${mode === 'evening' ? 'Reflect and integrate the day' : 'Prime and set intention for the day ahead'}
-- Return ONLY the script. No preamble, no quotes, no title.`;
-
-  try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 1000,
-        messages: [{ role: 'user', content: prompt }]
-      })
-    });
-    const data = await res.json();
-    const newScript = data.content?.[0]?.text?.trim();
-    if (newScript) {
-      textEl.style.opacity = '0';
-      setTimeout(() => {
-        textEl.textContent = newScript;
-        p[mode] = newScript;
-        scriptVersions[idx][mode]++;
-        if (badge) badge.textContent = 'v' + scriptVersions[idx][mode];
-        textEl.classList.remove('fading');
-        textEl.style.transition = 'opacity 0.5s';
-        textEl.style.opacity = '1';
-      }, 200);
+behavioral: [
+  {
+    q: "Describe your leadership style and how you foster a culture of innovation.",
+    tag: "behavioral",
+    star: {
+      S: "At UBS, I inherited a platform organization that was purely reactive — firefighting, no proactive engineering culture, and engineers who felt their job was to keep lights on, not to innovate.",
+      T: "I needed to build a world-class SRE practice from zero while simultaneously running production operations for 1,000+ applications across a Fortune Global 500 bank.",
+      A: "I secured C-suite sponsorship for a Target Operating Model built on Google SRE principles. I established a hard 50/50 ops-to-automation split — engineers who spent more than half their time on toil were empowered to say 'no' and fix the root cause instead. I introduced blameless postmortem culture: no blame, full transparency, systemic fixes. I created Hackathon quarters and gave engineers 20% time for automation projects. I promoted from within when people demonstrated technical leadership, not just tenure.",
+      R: "Over 5 years: grew from 0 to 300+ engineers across UK/US/India. Engineered 200+ automation solutions saving 800+ hours/month. Reduced infrastructure failure rate >75%. Multiple engineers I developed became senior leads and directors. The team went from reactive to one of the most cited platform engineering organizations internally.",
+      tip: "Map to: Own Without Ego + Innovate Together + Act Now. Duration: 3–4 minutes."
     }
-  } catch(e) {
-    textEl.classList.remove('fading');
-    textEl.style.opacity = '1';
+  },
+  {
+    q: "Share an example of a project you are most proud of leading.",
+    tag: "behavioral",
+    star: {
+      S: "In 2019, UBS had no public cloud presence. The business ran entirely on-premises with aging infrastructure. The board had mandated cloud adoption, but nobody had defined how.",
+      T: "I was tasked with building the cloud platform from zero — architecture, governance, security, compliance framework, training ecosystem, and global rollout — with no precedent and a 12-month aggressive timeline.",
+      A: "I designed the Azure landing zone architecture from scratch. Built the security and compliance framework aligned to GDPR, SOX, and UBS internal policy. Created a global training ecosystem — 3 continents, 40+ hours of enablement content. Established governance model with acceptance gates so nothing reached production without meeting security and reliability standards. Led the forward deployment to onboard first 50 applications, including the highest-sensitivity regulated segments.",
+      R: "Today the platform supports 1,000+ production applications across all business lines globally. It has become UBS's primary cloud platform and the foundation for all AI and data workloads. No competitor-equivalent was built on this timeline at this regulatory complexity. I am most proud that I did it with a team I built, standards I defined, and a culture I created from nothing.",
+      tip: "This is your 'crown jewel' story. Use it whenever asked about your biggest achievement, greenfield build, or technical leadership."
+    }
+  },
+  {
+    q: "Tell me about a time when you pushed back on a decision.",
+    tag: "behavioral",
+    star: {
+      S: "At UBS, senior leadership proposed accelerating cloud onboarding to 500 applications in Q1 — roughly 3x our current pace — in response to a board-level mandate.",
+      T: "My assessment was that this pace would compromise our security acceptance gates and production readiness standards, creating regulatory exposure that could be far more costly than a delayed timeline.",
+      A: "I prepared a detailed risk brief with three scenarios: (1) current pace, full compliance, (2) accelerated pace, identified risk profile, (3) hybrid: additional resources to accelerate without compromising standards. I presented to the CTO and CIO directly. I was respectful but unambiguous — I owned the risk statement personally and put my credibility behind it. I proposed the hybrid approach with specific headcount asks and a revised milestone plan.",
+      R: "Leadership approved the hybrid approach with additional budget. We accelerated by 40% rather than 300%, stayed compliant, and avoided a regulatory incident that another team — which had not pushed back — faced 6 months later. The CTO later cited this as an example of 'owning without ego' in an all-hands.",
+      tip: "Maps to: Challenge Ideas, Champion Execution + Own Without Ego. Show you disagreed respectfully, with data, and committed once decided."
+    }
+  },
+  {
+    q: "Describe a time when you made a mistake or failed. How did you handle it?",
+    tag: "behavioral",
+    star: {
+      S: "Early in building the UBS SRE practice, I underestimated the cultural resistance to the blameless postmortem model among a segment of senior engineers who had operated under a blame culture for years.",
+      T: "After a major incident, I ran our first formal blameless postmortem. It surfaced valid systemic issues — but several senior engineers boycotted it, viewing it as a platform for junior staff to criticize leadership.",
+      A: "I recognized I had moved too fast without building psychological safety first. I paused the postmortem program for 4 weeks. I ran 1:1s with all resistors to understand their concerns. I redesigned the postmortem format to include a senior engineer as co-facilitator, so they had ownership and voice. I was transparent in an all-hands: 'I moved too fast. Here's what I'm changing and why.'",
+      R: "Within 2 months, postmortem participation went from ~60% to 100%. Within a year, we had over 40 documented postmortems driving systemic improvements. One engineer who had been the most resistant became our postmortem champion. The honest acknowledgment of my error actually strengthened team trust more than getting it right would have.",
+      tip: "The failure story is critical at Oracle. Be honest, be specific, and make sure the result shows learning and growth — not just recovering."
+    }
+  },
+  {
+    q: "Tell me about a time when you had to manage conflicting information.",
+    tag: "behavioral",
+    star: {
+      S: "During a major UBS platform incident, our monitoring systems were giving conflicting signals: one indicated a networking layer failure, another pointed to application-level errors, and a third suggested storage degradation — all simultaneously.",
+      T: "I had to make a decision about where to direct 50+ engineers within minutes, with real customer impact accruing and executive escalation underway.",
+      A: "I split the incident team into three parallel tracks, each owning one hypothesis. I designated a single source-of-truth channel and banned secondary communication. I set 15-minute check-in cycles with explicit 'confidence scores' on each hypothesis. I personally managed the executive communication, giving a clear status every 30 minutes even when we didn't have an answer.",
+      R: "We identified the root cause within 47 minutes — it was a cascading failure spanning all three layers. Recovery was complete within 2 hours. More importantly, the postmortem revealed that our conflicting monitoring was itself a systemic risk, and we subsequently unified our observability stack. MTTR improved 40% for comparable incidents afterward.",
+      tip: "Shows: decisiveness under ambiguity, systems thinking, executive communication, and follow-through on root cause."
+    }
+  },
+  {
+    q: "How do you deal with teams where leadership does not want to cooperate?",
+    tag: "behavioral",
+    star: {
+      S: "When building the UBS acceptance gate program, I needed a peer Director in Security to co-own the security validation criteria. They viewed it as additional overhead on their team and initially refused to engage.",
+      T: "Without their participation, the acceptance gate would be incomplete and potentially non-compliant. But I had no direct authority over them — this required influence, not mandate.",
+      A: "I approached it as a partnership problem, not a compliance problem. I asked for 30 minutes to understand their constraints — they were resource-constrained and worried about becoming a bottleneck. I redesigned the gate model to be self-service by default, with automated security checks and a human review only for the highest-risk service classes. I gave their team co-authorship of the framework, not just input. Then I escalated only the business risk — not the interpersonal dynamic — to our shared CTO to align on timelines.",
+      R: "Within 6 weeks, they became the most engaged partner in the program. The self-service security model they co-designed became the template for three other programs. Two of their engineers are now part of the platform governance team.",
+      tip: "Oracle looks for leaders who influence without authority. Never escalate the person — escalate the business risk. Show you respected their constraints."
+    }
+  },
+  {
+    q: "What KPIs did you use at your previous role and how did you manage to them?",
+    tag: "behavioral",
+    answer: `At UBS I owned a clear set of KPIs across four dimensions:
+
+<strong>Reliability:</strong> SLO attainment by service tier (Target: 99.9% for Tier 1), MTTR, MTTD, change failure rate, and error budget consumption. Reviewed weekly at service level, monthly at org level.
+
+<strong>Toil reduction:</strong> % of on-call time spent on manual work (Target: <50%), automation solutions shipped per quarter, engineering hours saved per month. This drove our 800+ hrs/month saving.
+
+<strong>Org health:</strong> Headcount vs. plan, regrettable attrition (Target: <10%), internal promotion rate, 360° feedback scores for all managers.
+
+<strong>Security/compliance:</strong> Production readiness gate pass rate, audit finding closure time, vendor SLA compliance %. 
+
+I ran a monthly operating review where every team led presented their tier 1 metrics with green/amber/red status. No vanity metrics — everything tied to a customer or business outcome. When a metric went amber, we expected a remediation plan within 2 weeks, not an explanation.`,
+  },
+  {
+    q: "How do you manage risks, path to green, and delivery planning?",
+    tag: "behavioral",
+    answer: `My risk management framework at UBS had three layers:
+
+<strong>Proactive risk identification:</strong> Every service went through a production readiness review before deployment — we scored it against 40 criteria covering reliability, security, observability, and runbook coverage. Services that failed didn't ship. This prevented the vast majority of incidents before they happened.
+
+<strong>Path to green tracking:</strong> Any service, project, or team that missed its SLO or milestone got a formal path-to-green plan: root cause, owner, milestones with weekly check-ins, and an escalation trigger if milestones slipped. I reviewed all amber items personally in our Monday ops review.
+
+<strong>Portfolio-level delivery planning:</strong> I used a rolling 13-week roadmap — firm for weeks 1–4, directional for 5–13. Every major initiative had a risk register with probability × impact scoring. We red-flagged anything above threshold in the weekly leadership deck. For regulatory deliverables, I added a buffer of 20% time to every committed date externally and held that buffer internally.
+
+The key principle: <strong>surface bad news early and in writing</strong>. I would rather know a project is at risk in week 2 than week 8. I created a culture where raising a flag was rewarded, not penalized.`
+  },
+  {
+    q: "Tell me about a time you attracted high-value talent others couldn't.",
+    tag: "behavioral",
+    star: {
+      S: "In 2021, I needed to hire a Head of Cloud Architecture for UBS — a role that required both deep Azure expertise and experience working in a highly regulated financial environment. The talent market was extremely competitive, with hyperscalers and fintechs offering 2–3x our base comp.",
+      T: "I had to close a candidate who had competing offers from AWS and two major US fintechs.",
+      A: "I made the pitch about impact, not compensation. I walked the candidate through our platform's scale — 1,000+ production applications, 75,000+ servers, the complexity and visibility of the architecture problems we were solving. I offered direct visibility to our CTO and the ability to define the reference architecture for a global financial institution. I involved them in a design review before they even accepted — so they could see the caliber of the problems. I also negotiated a remote-first arrangement and a compressed review cycle for their first promotion.",
+      R: "They accepted at a base comp 20% below the AWS offer. Within 18 months they had delivered the network topology redesign that reduced our cloud egress cost by $2M annually and became one of the most respected architects in the bank. They're still there. The lesson: senior technical talent is motivated by problem quality and learning velocity more than top-of-market comp.",
+      tip: "Oracle wants leaders who close people others can't. Show you lead with mission and impact, and understand what engineers actually value."
+    }
+  },
+  {
+    q: "Describe a time you had to take leadership in a crisis with no playbook.",
+    tag: "behavioral",
+    star: {
+      S: "In 2020, COVID-19 forced the entire UBS workforce to work from home overnight. Our platform — designed for office-based access patterns — suddenly had to support 60,000 users in remote access mode simultaneously, a load profile it had never seen.",
+      T: "I had 48 hours to assess whether our platform would hold, identify the breaking points, and prevent a financial institution from going dark.",
+      A: "I immediately stood up a 24/7 war room across UK/US/India. We triaged by impact: VPN gateway capacity, virtual desktop infrastructure, critical trading systems first. I made the call to temporarily reduce non-essential services' resource allocation to prioritize critical ones — without waiting for committee approval, which would have taken days. I briefed the CTO every 4 hours and gave clear decision points with options, not just status.",
+      R: "The platform held. We had two brief degradation windows in the first 48 hours but zero outages. We scaled VDI capacity by 300% within 72 hours. Trading, risk, and client-facing systems remained fully operational through the entire pandemic period. The CTO later described it as 'the moment the cloud platform proved its value to the board.'",
+      tip: "This story answers: leadership in ambiguity, crisis management, decision-making under pressure. Use for any 'no playbook' or 'first time ever' question."
+    }
+  },
+  {
+    q: "Tell me about a time you improved an org-wide process.",
+    tag: "behavioral",
+    star: {
+      S: "UBS had no formal Production Readiness Review process. Services were deployed to production based on individual team judgment, resulting in inconsistent reliability, security gaps, and repeated incidents from the same root causes.",
+      T: "I needed to design and implement an org-wide production readiness standard that covered all 300+ engineers and 1,000+ services without creating a bureaucratic bottleneck.",
+      A: "I built a 40-criteria Production Readiness Review framework covering: SLOs defined, runbook complete, alerts configured, security posture reviewed, DR tested, on-call established. I made it self-service: teams ran their own assessment, automated checks validated 80% of criteria. Human review was only required for Tier 1 services. I piloted with 3 teams, iterated based on feedback, then rolled out org-wide over 2 quarters.",
+      R: "Within 6 months, 100% of new production deployments went through PRR. Change failure rate dropped 35%. Regulatory audit findings related to production readiness dropped to zero. The framework was adopted by two peer organizations within UBS as the standard.",
+      tip: "Maps to: Nail the Basics + Own Without Ego + Act Now and Iterate."
+    }
+  },
+  {
+    q: "How do you develop and retain top engineering talent?",
+    tag: "behavioral",
+    answer: `I think about talent development in three layers:
+
+<strong>Individual growth:</strong> Every engineer on my team has a written development plan tied to both their interests and org needs. I ask explicitly: "Where do you want to be in 3 years?" and then I structure their projects to build toward that. I've promoted engineers from IC to manager who had never managed before, by giving them progressive leadership opportunities — running a project, then a team, then a domain.
+
+<strong>Culture of learning:</strong> We ran internal tech talks, cross-team architecture reviews, and a mentorship program. At UBS I created a Cloud Architecture Guild — senior engineers from across the platform met monthly to share learnings and set standards. This gave senior ICs influence and visibility that kept them engaged.
+
+<strong>Retention through belonging:</strong> Regrettable attrition at UBS during my tenure was consistently below 8%. My approach: 1-1s every week without cancellation, transparent performance conversations twice a year without surprises, and genuine advocacy for comp adjustments when the market moved. The engineers who left told me they left for a better opportunity — not because they felt undervalued. That distinction matters.
+
+My best retention tool is giving people problems worth solving.`
+  },
+  {
+    q: "Tell me about a time you had to advocate for change against resistance.",
+    tag: "behavioral",
+    star: {
+      S: "At Asurion, the organization operated on a 'heroes save the day' incident model — individual engineers who worked the longest hours got recognized, and there was no systemic investment in prevention.",
+      T: "I wanted to shift to a proactive reliability model, which required taking senior engineers off firefighting to invest in automation and process — a direct cost in the short term.",
+      A: "I built the business case in financial terms: the average incident cost $180K in engineering time and business impact. We had 3 per month. Preventing 2 of those paid for 6 months of automation investment. I got a VP sponsor who gave me air cover to run a 90-day pilot with one team. I tracked every metric obsessively and reported weekly. By day 60, we had 40% fewer incidents in the pilot team.",
+      R: "The pilot results convinced leadership to fund the program org-wide. Within 18 months, infrastructure failure rate dropped 87% across the whole organization. The hero culture faded — engineers were now celebrated for building systems that didn't need heroes.",
+      tip: "Maps to: Challenge Ideas, Champion Execution. The business case in financial terms is what makes change stick. Show you built proof before asking for scale."
+    }
+  },
+  {
+    q: "Describe a time when you balanced speed and quality under pressure.",
+    tag: "behavioral",
+    star: {
+      S: "During a critical regulatory deadline at UBS, we had 30 days to deliver a compliance control that had originally been scoped as a 90-day project. Missing the deadline would have triggered a regulatory finding.",
+      T: "I had to decide: cut scope, cut quality, or add resources? Each option had serious trade-offs.",
+      A: "I did a rapid scope analysis and identified the 20% of the control that satisfied 80% of the regulatory requirement. We delivered that 20% in full, production-grade quality within 30 days. The remaining 80% — enhancements above the compliance threshold — we put on a 6-month roadmap with explicit regulatory communication that it was enhancement, not deficiency. I aligned with Legal and Compliance on this framing before committing.",
+      R: "We passed the audit. The regulatory team acknowledged the approach as mature and well-communicated. The remaining scope was delivered 4 months later, ahead of schedule, because we'd laid the architecture correctly the first time. The lesson: speed and quality don't conflict if you scope ruthlessly and communicate transparently.",
+      tip: "Oracle loves the 'bias for action without sacrificing basics' story. Show you made a smart trade-off, not just a fast one."
+    }
+  },
+  {
+    q: "How do you ensure your team has visibility with senior executives?",
+    tag: "behavioral",
+    answer: `I make executive visibility a deliberate strategy, not an accident:
+
+<strong>Engineer-presented reviews:</strong> When we present to senior leadership, the engineers who built the work present it — not me. I facilitate, add context, and handle questions they can't. This gives my team direct executive exposure and demonstrates to leadership that we have deep technical capability throughout the org, not just at the top.
+
+<strong>Quarterly engineering showcase:</strong> I run a 60-minute executive briefing each quarter where 3 teams present what they built, the impact metrics, and what they're doing next. I invite the CTO, CIO, and relevant business leaders. Engineers get to present to people who can recognize and reward them.
+
+<strong>Credit attribution:</strong> When I send executive updates, I name the people who did the work. "The team that delivered this was led by [name]." It takes 5 seconds and has compounding returns on retention and morale.
+
+<strong>Sponsorship:</strong> I explicitly ask senior leaders to sponsor high-potential engineers — to invite them to strategy sessions, include them in reviews. I was mentored this way at IBM and it accelerated my career by years.`
+  },
+  {
+    q: "Tell me about a time you operated with autonomy and delivered results independently.",
+    tag: "behavioral",
+    star: {
+      S: "At UBS in 2019, I was given a mandate — 'build the cloud platform' — with no existing team, no existing architecture, no existing governance, and a senior leadership team that was supportive but had no cloud experience to guide me.",
+      T: "Full autonomy, full accountability. The risk of failure was visible at board level.",
+      A: "I started with 90 days of architecture and stakeholder work before writing a line of infrastructure. I built the technical foundation, hired the first 15 engineers, negotiated with Azure directly for enterprise pricing, and established the governance framework — all before a single production workload was onboarded. I reported monthly to the CTO with my own dashboard and my own risk register.",
+      R: "12 months later: first 100 applications on-boarded, zero major incidents, full regulatory compliance. The project was cited as one of UBS's top strategic technology achievements that year. Operating with full autonomy taught me that clarity of outcome matters more than clarity of method — if you're clear on what done looks like, you can find your own path to it.",
+      tip: "Maps to: Act Now and Iterate + Own Without Ego. Use for 'how do you operate in ambiguity' questions."
+    }
+  },
+  {
+    q: "Tell me about a time you built alignment across multiple divisions.",
+    tag: "behavioral",
+    star: {
+      S: "The UBS cloud platform needed to serve every business line — Investment Banking, Wealth Management, Asset Management, and back-office operations — each with different risk appetites, compliance requirements, and technical maturity.",
+      T: "I had to build a single platform governance model that all divisions would accept, without the authority to mandate compliance.",
+      A: "I ran a 6-week 'Platform Council' — one representative from each division, all senior. I facilitated consensus on: shared security standards, division-specific exception processes, escalation paths. I was explicit that the platform served the business, not the other way around. Where divisions had legitimate unique needs, I built flexibility in. Where they had unacceptable risk preferences, I held the line with data.",
+      R: "All 4 divisions signed a Platform Charter that became the governance model for 5 years. The charter approach was later adopted by two other global programs. Most importantly: I had zero forced escalations. Every decision was made by consensus.",
+      tip: "Shows: cross-functional leadership, Innovate Together, influence without authority."
+    }
+  },
+  {
+    q: "What is your 'Why Oracle, why OCI, why now?'",
+    tag: "behavioral",
+    answer: `I'll answer this directly because I've been asked it and I think about it seriously.
+
+<strong>Why Oracle:</strong> Oracle is the only hyperscaler building a cloud infrastructure business that is genuinely enterprise-first — not enterprise as an afterthought to a consumer platform. The security posture, the compliance architecture, the commitment to regulated industries — that is the environment I've operated in for 30 years. I don't want to learn a new market. I want to bring deep regulated-enterprise experience to a team that is building exactly for that customer.
+
+<strong>Why OCI:</strong> OCI is at a rare inflection point — a major enterprise cloud platform with genuine momentum and still small enough that a Sr. Director can shape its direction, not just execute someone else's roadmap. I built a platform from zero at UBS. I want to do the same kind of building, at even larger scale, for a platform that is used by thousands of enterprises rather than one.
+
+<strong>Why now:</strong> I'm a Nashville-based executive with 30 years of distributed systems, SRE, and platform engineering experience, at exactly the moment OCI is building its Nashville presence. The timing and the geography are aligned. This isn't a reach — it's the next logical chapter.
+
+I would rather build here than anywhere else right now.`
+  },
+],
+
+strategic: [
+  {
+    q: "How do you define strategy and roadmap for a large engineering organization?",
+    tag: "strategic",
+    answer: `My approach has three stages:
+
+<strong>1. Start with customer and business outcome, not technology.</strong> What do customers need in 12–18 months that they can't get today? What would make the biggest difference to the business? I run a structured 'voice of the customer' process — interviews, support ticket analysis, incident postmortems — before I write a single roadmap item.
+
+<strong>2. Assess current state ruthlessly.</strong> Where is the platform's reliability, security posture, and developer experience right now? What is technical debt costing us in incident time, onboarding friction, and feature velocity? I use a scoring model across 6 dimensions and plot the gap.
+
+<strong>3. Prioritize using a forcing function.</strong> I use a modified RICE framework (Reach × Impact × Confidence ÷ Effort) but I add a 'compliance/risk' multiplier — regulatory items get elevated regardless of business value because the downside risk is non-negotiable.
+
+The roadmap is then a 13-week rolling plan: firm commitments for Q1, directional for Q2-Q3, themes for beyond. I share the roadmap broadly — engineering, product, security, legal — and I update it in writing every month.`
+  },
+  {
+    q: "How do you represent your organization at VP/SVP level?",
+    tag: "strategic",
+    answer: `I think of executive representation as translation work — converting engineering reality into business language without losing accuracy.
+
+My rules: <strong>Lead with impact, not activity.</strong> Executives don't want to know what we built. They want to know what changed because we built it. "We deployed 50 IaC solutions" means nothing. "We reduced onboarding time from 6 weeks to 3 days, freeing 400 engineering hours per month" means everything.
+
+<strong>Always have a position.</strong> When I go into an executive meeting, I have a point of view. I don't just present options. I say "here are three approaches, and here is my recommendation and why." Leaders who defer constantly lose credibility and trust.
+
+<strong>Surface risk proactively.</strong> I tell executives about risks before they become problems, not after. I've found that leaders appreciate being trusted with hard news more than being protected from it.
+
+<strong>Know when to escalate vs. handle.</strong> I handle the 80% of issues that are inside my authority. I escalate the 20% that require executive judgment — resource trade-offs, cross-divisional conflicts, regulatory exposure. I never escalate without a recommended decision and a consequence framing.`
+  },
+  {
+    q: "How do you build and lead an organization through multiple layers of management?",
+    tag: "strategic",
+    answer: `Multi-layer management is fundamentally about <strong>span of control without losing signal</strong>.
+
+My model at UBS (300+ engineers, 4 layers):
+
+<strong>Layer 1 — Direct leads (8 people):</strong> Full trust, full accountability. I set outcomes, they own method. Weekly 1:1s, no agenda — I ask "what are you worried about?" Monthly performance review against OKRs.
+
+<strong>Layer 2 — Senior managers:</strong> I knew all of them by name, their projects, and at least one personal context. I met them in skip-levels quarterly. This prevented my direct reports from becoming information bottlenecks.
+
+<strong>Layer 3+ — Senior ICs and leads:</strong> I participated in their technical reviews once a quarter, not to approve decisions but to show genuine interest and maintain technical credibility. When I was present, they brought better work.
+
+The two things that destroy multi-layer orgs: (a) managers who buffer information upward, and (b) leaders who micromanage down. I solved (a) with a standing policy that any engineer could raise an urgent issue to me directly without consequences. I solved (b) by being explicit: "I hired you to own this. My job is to remove your blockers, not make your decisions."
+
+At 300+ people, I knew the names of every engineer who'd been promoted in the past year. Culture travels through attention, not org charts.`
+  },
+  {
+    q: "How do you handle headcount planning and org design?",
+    tag: "strategic",
+    answer: `Headcount planning at enterprise scale is a capacity model, not a wishlist.
+
+My process: I start with the 18-month service roadmap and work backwards. What capabilities do we need that we don't have? What growth do we need to absorb safely? I build a skills matrix across the org — not just headcount, but capability coverage. Where are we single-threaded? Where do we have depth we're not using?
+
+I present two plans to leadership: a 'maintain' plan (keep current commitments) and a 'grow' plan (new capabilities + accelerated roadmap), with explicit trade-offs. I own the headcount decision once made — if we agreed to 15 hires, I hit 15 hires.
+
+On org design: I prefer functional structures for platform engineering teams (reliability owns reliability, security owns security) over feature-team matrices, because functional ownership creates clear accountability. But I make sure engineers rotate across functions every 18–24 months to prevent silos.
+
+The rule I operate by: <strong>under-staff and over-load = attrition spiral.</strong> I'd rather hire slowly and set realistic commitments than staff aggressively and lose people to burnout 6 months later.`
+  },
+  {
+    q: "How do you drive execution across multiple competing priorities?",
+    tag: "strategic",
+    answer: `Competing priorities are a leadership test, not a scheduling problem.
+
+My framework: <strong>Sequence, don't parallelize.</strong> When everything is priority one, nothing is. I force a ranked list — not a grouped list — and I make the business consequences of each rank explicit. "If we deprioritize X, here's what we can't deliver and when."
+
+I use a weekly 'commitment board' — every active initiative has a confidence score (green/amber/red), a current risk, and a owner. I review amber and red items personally every Monday. I never let amber sit for more than 2 weeks without an explicit decision.
+
+When genuine conflicts arise — two equally critical items competing for the same team — I escalate the conflict, not the work. I go to leadership with: "Here are the two priorities, here is the resource they share, here is what happens if we split it, here is my recommendation." I don't make the prioritization decision for them when it's genuinely at their level.
+
+The teams that execute best are the ones with the fewest priorities. My standing rule: no team has more than 3 active top-priority initiatives at any time.`
+  },
+  {
+    q: "How do you define and track operational excellence?",
+    tag: "strategic",
+    answer: `Operational excellence at my level is measured across three horizons:
+
+<strong>Reliability:</strong> SLO attainment by tier, MTTR, MTTD, change failure rate, error budget burn rate. These are the hygiene metrics — if these aren't green, nothing else matters.
+
+<strong>Engineering efficiency:</strong> Lead time from commit to production, deployment frequency, toil %, automation coverage. These predict future reliability — a team drowning in toil today will have incidents tomorrow.
+
+<strong>Org health:</strong> Regrettable attrition, internal promotion rate, manager 360 scores, team psychological safety scores. A team that's burning out can't sustain operational excellence regardless of their processes.
+
+I report these at my monthly operating review in a single-page dashboard. Green, amber, red. I don't add narrative to green items. I only narrate the ambers and reds, with explicit path-to-green plans.
+
+The cultural principle I drive: <strong>you cannot optimize what you don't measure, and you cannot trust what you don't verify.</strong> Everything is instrumented. Everything is visible. And visibility means accountability — for me as much as anyone.`
+  },
+  {
+    q: "How do you approach talent review and performance management?",
+    tag: "strategic",
+    answer: `I run formal talent reviews twice a year and I take them seriously — they are the most important investment of my time as a leader.
+
+My talent review framework: I assess every engineer on two dimensions — <strong>performance</strong> (are they delivering?) and <strong>trajectory</strong> (where are they going?). Not just current performance but potential and growth rate. High-trajectory engineers who are currently struggling get different treatment than high-performers who've plateaued.
+
+For high-potential engineers: I identify them explicitly, tell them explicitly, and build them an accelerated development path. I assign them stretch projects, give them skip-level visibility, and advocate for their comp ahead of the curve.
+
+For underperformers: I have a 30-60-90 framework. 30 days: explicit written expectations. 60 days: formal check-in with HR. 90 days: decision point. I've managed out people I liked — the alternative is unfair to everyone who performs and destroys team culture.
+
+The principle I operate by: <strong>feedback is a gift, and withholding it is harm.</strong> Engineers deserve to know where they stand, always, without surprises at review time.`
+  },
+  {
+    q: "How do you manage the tension between innovation and operational stability?",
+    tag: "strategic",
+    answer: `This is one of the defining tensions in platform engineering, and I've lived it for 7 years at UBS.
+
+My framework: <strong>separate the innovation budget from the operations budget explicitly.</strong> I ring-fence 20% of engineering capacity for innovation — automation, new capabilities, architectural improvements. This capacity is protected. Even in incident periods, I don't fully cannibalize it because doing so creates the toil that causes the next incident.
+
+On the operational side: I use error budgets. Each service has an SLO, and the error budget is the margin between that SLO and 100%. If the budget is healthy, we can take more risk (faster deploys, experimental changes). If the budget is burned, we freeze new deployments and fix the fundamentals. This makes the innovation/stability trade-off quantitative, not political.
+
+The cultural piece: I celebrate engineers who prevent incidents as loudly as those who ship features. At UBS I created an 'Operational Excellence Award' that recognized the team that improved reliability metrics the most each quarter. Within 6 months, the highest performers wanted to win it — not just the feature teams.`
+  },
+  {
+    q: "Why should Oracle hire you over other Sr. Director candidates?",
+    tag: "strategic",
+    answer: `Three things I'd put in front of any candidate for this role:
+
+<strong>1. I've done it already, at scale, in the hardest environment.</strong> Building enterprise cloud platforms in a Fortune Global 500 financial institution under GDPR, SOX, and global regulatory scrutiny is not a training ground. It's the hardest version of this problem. I didn't just manage the team — I designed the architecture, built the governance, wrote the standards, and led the organization that made it work.
+
+<strong>2. I'm local.</strong> I'm Nashville-based. For a Nashville OCI role, that is a meaningful differentiator. Day one availability, no relocation risk, deep community roots, and the ability to be in the office or with the team without friction.
+
+<strong>3. I bring regulated-enterprise DNA that OCI is specifically trying to acquire.</strong> OCI's differentiation in the market is enterprise trust — security, compliance, reliability. I have spent 30 years building exactly that. I don't need to learn what enterprise customers need. I've been the person those customers called when they had a problem.
+
+The candidates who compete with me will have strong backgrounds. The question is whether they've done this in the specific environment OCI is targeting. I have.`
+  },
+  {
+    q: "How do you handle a situation where your team is underdelivering?",
+    tag: "strategic",
+    answer: `I've faced this more than once, and my approach is always: <strong>diagnose before prescribing.</strong>
+
+When a team is underdelivering, the cause is almost always one of four things: (1) unclear expectations, (2) capability gap, (3) motivation problem, or (4) resource constraint. The treatment is completely different for each. If you prescribe process for a motivation problem, you make it worse.
+
+My first step is 1:1s with everyone on the team — not just the lead. I ask: "What is making it hard to deliver right now?" I listen without defending. I've discovered resource constraints I didn't know existed, technical debt that wasn't visible in reporting, and interpersonal dynamics that were killing productivity.
+
+Second step: explicit expectations in writing. What does 'done' look like, by when, at what quality level? If the expectation wasn't clear, that's on me, not the team.
+
+Third step: remove blockers actively. I've gone around procurement to unblock a team. I've escalated a dependency to my skip-level to get it resolved in 48 hours. If my team is blocked and I'm not unblocking them, I'm the problem.
+
+If it's a capability or performance issue after all this: 30-60-90 plan, with honesty, kindness, and clarity. Most underperformers want to succeed. Help them. If they can't, help them land somewhere else.`
+  },
+  {
+    q: "How do you approach cross-functional alignment?",
+    tag: "strategic",
+    answer: `Cross-functional alignment at the Sr. Director level is 80% relationship work and 20% process work.
+
+The process part: I establish a standing cross-functional forum — monthly, 60 minutes, fixed agenda — that brings platform engineering, product, security, legal, and compliance into the same conversation. Every major decision gets reviewed there before it's finalized. This prevents the "we didn't know" problem.
+
+The relationship part: I invest in 1:1 relationships with my cross-functional peers before I need something from them. At UBS, I had coffee with my counterparts in Legal, Risk, and Compliance regularly — not for any specific agenda, just to understand their world. When I needed a rapid legal review of our cloud data residency model, I had a direct line to someone who trusted me and prioritized the request.
+
+The principle: alignment is not consensus. I don't need everyone to love the decision. I need everyone to understand it, have had a voice in shaping it, and commit to supporting it. I'm explicit about this distinction: "I'm asking for your input. I'm not asking you to make the decision. But once we decide, I need your support."
+
+The hardest cross-functional challenge is when a peer director is actively blocking. In that case, I escalate the business risk — not the personality conflict — to our shared leadership. I keep the conversation professional and outcome-focused always.`
+  },
+  {
+    q: "What does your first 90 days look like in this role?",
+    tag: "strategic",
+    answer: `Days 1–30: Listen and learn. I do not make structural changes in the first month. I run 1:1s with every direct report and skip-level. I review the current architecture, the backlog, the incident history, the team's OKRs, and the last 6 months of executive reporting. I form hypotheses but I hold them loosely.
+
+Days 31–60: Diagnose and validate. I share my hypotheses with my directs and ask them to challenge them. I identify the 3 biggest gaps — reliability, capability, process — and begin designing interventions. I introduce myself to key cross-functional partners: Product, Security, Legal, Engineering peers. I make no public commitments about changes yet.
+
+Days 61–90: Act. I communicate my priorities clearly — written, to the whole org, with rationale. I make the first structural or process change that's clearly needed. I set my operating cadences: weekly team meeting, monthly operating review, quarterly talent review. I present my 6-month roadmap to my manager and cross-functional leadership.
+
+What I'm trying to signal in 90 days: I listen before I act. I'm systematic. I build trust before building things. And when I do act, it's clear why and based on evidence. The worst thing a new leader can do is come in with all the answers. The best thing is to come in with the right questions.`
+  },
+],
+
+technical: [
+  {
+    q: "How would you design a high-availability, fault-tolerant service at OCI scale?",
+    tag: "technical",
+    answer: `At OCI scale, I think about HA across five layers:
+
+<strong>Region architecture:</strong> Deploy across multiple Availability Domains (OCI's ADs, not just zones). Each AD is independent power/network/cooling. For critical services, active-active across at least 2 ADs within a region.
+
+<strong>Fault Domain isolation:</strong> Within an AD, spread compute across 3 Fault Domains. This protects against rack-level failures. Use OCI instance pools with spread placement.
+
+<strong>Stateless compute + resilient state:</strong> Compute should be stateless and replaceable. State lives in: OCI Block Volume (99.99% SLA), Object Storage (11 nines durability), or Autonomous Database (auto-failover, no manual DR).
+
+<strong>Load balancing + health checks:</strong> OCI Network Load Balancer for Layer 4 (ultra-low latency, millions of RPS), Application Load Balancer for Layer 7. Health checks every 5 seconds. Auto-remove unhealthy backends.
+
+<strong>Multi-region DR:</strong> For Tier 1 services, replicate to a second region. OCI supports active-passive or active-active multi-region. Use OCI FastConnect or VPN for private connectivity. RPO/RTO must be defined per service tier before any architecture decision.
+
+For the Sr. Director interview, be able to discuss trade-offs: cost of active-active vs. active-passive, synchronous vs. asynchronous replication, and how you communicate RTO commitments to business stakeholders.`
+  },
+  {
+    q: "Explain OCI's networking architecture — VCN, subnets, security lists, gateways.",
+    tag: "technical",
+    answer: `OCI networking is built on a VCN (Virtual Cloud Network) model:
+
+<strong>VCN:</strong> Your private network in OCI. CIDR block you define (e.g., 10.0.0.0/16). Lives in one region, spans all ADs automatically.
+
+<strong>Subnets:</strong> Subdivisions of the VCN. Can be <em>regional</em> (span all ADs — preferred) or AD-specific. Public subnets have internet routing; private subnets do not.
+
+<strong>Security Lists vs. NSGs:</strong> Security Lists are VCN-level, stateful, apply to all resources in a subnet. Network Security Groups (NSGs) are more granular — apply to specific VNICs/resources. Best practice: use NSGs for fine-grained control, Security Lists for baseline rules.
+
+<strong>Gateways:</strong>
+- <code>Internet Gateway</code>: public internet access for public subnets
+- <code>NAT Gateway</code>: outbound-only internet for private subnets
+- <code>Service Gateway</code>: private access to OCI services (Object Storage, etc.) without internet
+- <code>DRG (Dynamic Routing Gateway)</code>: connects VCN to on-premises via FastConnect or VPN
+
+<strong>Network Load Balancer (NLB):</strong> Layer 4, ultra-low latency, handles millions of connections/sec. No SSL termination — used for non-HTTP protocols, gaming, trading systems.
+
+<strong>Application Load Balancer:</strong> Layer 7, HTTP/HTTPS, SSL termination, cookie-based session affinity, WAF integration.
+
+As a Sr. Director: know the architectural intent of each component, when to use NLB vs. ALB, and how to design private endpoint access for regulated workloads.`
+  },
+  {
+    q: "How does OCI handle disaster recovery? What are the options?",
+    tag: "technical",
+    answer: `OCI supports multiple DR patterns:
+
+<strong>Backup-based DR (highest RPO/RTO, lowest cost):</strong> Take regular snapshots of Block Volumes and DB systems. Restore to new region on failover. RPO = time of last backup, RTO = hours. Good for dev/test.
+
+<strong>Pilot Light:</strong> Minimal infrastructure running in DR region. Core services off, data replication active. On failover: scale up compute, redirect DNS. RPO = minutes, RTO = 30–60 min.
+
+<strong>Warm Standby:</strong> Scaled-down but running copy of production in DR region. Continuous data sync (OCI Data Guard for DB, Object Storage replication for unstructured). On failover: scale up. RPO = seconds, RTO = minutes.
+
+<strong>Active-Active (zero downtime):</strong> Traffic split across two regions simultaneously. Any regional failure is absorbed automatically. Requires synchronous or near-synchronous replication. Highest cost, lowest RPO/RTO.
+
+<strong>OCI-specific tools:</strong>
+- Oracle Data Guard / GoldenGate for database replication
+- Cross-region Object Storage replication
+- OCI Full Stack Disaster Recovery (managed DR orchestration service)
+- DNS Traffic Management for failover routing
+
+For a Sr. Director conversation: be able to define RTO/RTO for each service tier and justify the DR pattern chosen against cost and business impact.`
+  },
+  {
+    q: "How would you ensure reliable delivery and processing of messages in a cloud service?",
+    tag: "technical",
+    answer: `Reliable message processing requires thinking about failure at every layer:
+
+<strong>Message queue selection:</strong> OCI Queue service for simple async messaging. Oracle Streaming (Kafka-compatible) for high-throughput event streaming with consumer groups. Choose based on throughput, ordering requirements, and consumer model.
+
+<strong>Guaranteed delivery patterns:</strong>
+1. At-least-once delivery + idempotent consumers (most common for critical systems)
+2. Transactional outbox pattern: write message to DB in same transaction as business data, separate process publishes to queue
+3. Dead letter queues: all failed messages route to DLQ for analysis and replay
+
+<strong>Durability:</strong> OCI Queue and Streaming both replicate across ADs. Don't rely on in-memory queues for anything that can't be lost.
+
+<strong>Backpressure handling:</strong> Consumer processing rate must be managed. Use circuit breakers + exponential backoff for downstream failures. Monitor lag (difference between producer and consumer position) — growing lag = incident in progress.
+
+<strong>Observability:</strong> Instrument every message: enqueue time, dequeue time, processing time, success/failure status. Alert on DLQ growth rate and consumer lag thresholds.
+
+As a Sr. Director: you should know the CAP theorem trade-offs (Consistency, Availability, Partition tolerance) and be able to explain why you choose AP vs. CP for different workload classes.`
+  },
+  {
+    q: "What is OCI IAM and how does it differ from other cloud providers?",
+    tag: "technical",
+    answer: `OCI IAM is built on a compartment-based hierarchy — this is OCI's most distinctive architectural decision:
+
+<strong>Tenancy:</strong> The root organization account. All resources live within a tenancy.
+
+<strong>Compartments:</strong> Logical containers for resources. Can be nested up to 6 levels deep. Access is controlled at the compartment level via IAM policies. This is different from AWS accounts or Azure subscriptions — it's more granular and doesn't require separate billing accounts.
+
+<strong>IAM Policies:</strong> Written as human-readable statements: "Allow group Admins to manage instances in compartment Production." Policies attach to compartments, not resources directly.
+
+<strong>Identity Domains (formerly IDCS):</strong> OCI's identity provider. Supports SSO, MFA, and federation with external IdPs (Okta, Azure AD, ADFS).
+
+<strong>Dynamic Groups:</strong> Groups where membership is defined by resource attributes (e.g., "all instances in compartment X with tag Y"). Critical for instance principal authentication — instances call OCI APIs without storing credentials.
+
+<strong>Key differences from AWS/Azure:</strong>
+- Compartments replace AWS accounts/OU structure
+- Policies are more readable and explicit than IAM JSON
+- No implicit deny confusion — everything is deny by default
+- Native integration with Oracle Identity Governance for enterprise IAM
+
+For the interview: be able to design an IAM hierarchy for a regulated workload — separate compartments for production, staging, and dev; least-privilege policies; and audit logging via OCI Audit service.`
+  },
+  {
+    q: "How do you design for scale when handling millions of requests per second?",
+    tag: "technical",
+    answer: `Millions of RPS requires architectural decisions at every layer — you can't bolt on scale after the fact:
+
+<strong>Stateless compute:</strong> Every instance must be able to handle any request. No sticky sessions. State lives externally (cache, DB, object store). This enables horizontal scaling: add instances, add capacity linearly.
+
+<strong>Caching strategy:</strong> OCI Cache (Redis-compatible) for hot data. Cache hit rate should be >90% for read-heavy workloads. Cache invalidation strategy must be explicit — inconsistency bugs are harder to debug than cache misses.
+
+<strong>Database sharding / read replicas:</strong> A single database is almost always the bottleneck at millions of RPS. Design for read/write splitting. Write to primary, read from replicas. For very high write volume: partition or shard, or use a purpose-built service (OCI NoSQL, Autonomous Database with OLTP workload).
+
+<strong>Async processing:</strong> Not everything needs to be synchronous. Orders can be acknowledged then processed. Notifications can be queued. Separate the latency-critical path from the throughput-intensive path.
+
+<strong>Load testing early:</strong> I don't trust capacity estimates — I test them. Every major service should be load-tested to 3x production peak before launch. Use OCI's load testing capabilities or k6/JMeter.
+
+<strong>Graceful degradation:</strong> When overloaded, shed non-critical work first. Implement circuit breakers. Return cached data rather than timing out. Define clearly what "partial availability" looks like for each service.`
+  },
+  {
+    q: "How do you approach security architecture in a cloud environment with long-distance data compliance?",
+    tag: "technical",
+    answer: `Security and data sovereignty in a global cloud environment requires a defense-in-depth model:
+
+<strong>Data residency enforcement:</strong> OCI lets you constrain resources to specific regions via IAM policies. For GDPR or data localization requirements: enforce region-locking at the tenancy level, not just guideline. Implement OCI Security Zones for compartments where data cannot leave.
+
+<strong>Encryption:</strong> OCI encrypts at rest by default (AES-256). Use OCI Vault for customer-managed keys (BYOK) for the highest-sensitivity data. TLS 1.2+ in transit, always. For regulated data: key management must be separate from data management — use OCI Vault with HSM backing.
+
+<strong>Network isolation:</strong> Private endpoints everywhere. No public-facing services without explicit business justification and WAF in front. Use OCI Service Gateway to reach OCI services without traversing the internet.
+
+<strong>Zero Trust model:</strong> Assume breach. Dynamic Groups + instance principals instead of static credentials. All API calls through VCN-scoped endpoints. Network security groups with least-privilege rules.
+
+<strong>Compliance controls:</strong> OCI Audit logs everything — enabled by default, immutable, exportable to SIEM. OCI Security Advisor gives continuous compliance scoring. For financial services: map controls to ISO 27001, SOC 2, and your specific regulatory framework.
+
+At UBS I owned this architecture across UK/US/India — GDPR, SOX, and MAS (Singapore) simultaneously. The key is making compliance architectural rather than procedural. Controls that can be circumvented are not controls.`
+  },
+  {
+    q: "How do you think about data consistency and CAP theorem in distributed systems?",
+    tag: "technical",
+    answer: `CAP theorem says you can only guarantee two of three: Consistency, Availability, Partition Tolerance. In a distributed system running in a cloud network, partition tolerance is non-negotiable — networks fail. So the real choice is between <strong>CP</strong> (consistency over availability) and <strong>AP</strong> (availability over perfect consistency).
+
+<strong>When to choose CP:</strong> Financial transactions, inventory systems, any "exactly once" semantics requirement. Inconsistency here has real-world consequences (double-charge, oversell). Use strong consistency reads. Accept higher latency.
+
+<strong>When to choose AP:</strong> Caches, recommendation systems, analytics, social feeds. Stale data for a few seconds is acceptable. Use eventual consistency. Get much higher availability and lower latency.
+
+<strong>Practical patterns:</strong>
+- SAGA pattern for distributed transactions — each step has a compensating action if it fails
+- Read-your-writes consistency — after a write, subsequent reads see that write (important for user-facing apps)
+- CRDT (Conflict-free Replicated Data Types) for collaborative data structures
+- Event sourcing + CQRS — separate read and write models, eventual consistency between them
+
+At UBS, trading systems were CP (strong consistency, financial accuracy). Monitoring and observability systems were AP (we preferred availability of the monitoring tool over perfect accuracy of every metric). The design choice was explicit and documented in every service's architecture doc.`
+  },
+  {
+    q: "Walk me through how OCI's Network Load Balancer differs from Application Load Balancer.",
+    tag: "technical",
+    answer: `This is a fundamental OCI networking question:
+
+<strong>Network Load Balancer (NLB):</strong>
+- Layer 4 (TCP/UDP)
+- Ultra-low latency — passes traffic through without terminating connections
+- Preserves client IP address natively (no proxy protocol needed)
+- Handles millions of connections per second
+- No SSL termination — TLS passes through to backend
+- Use cases: gaming, financial trading, non-HTTP protocols, UDP services, streaming
+
+<strong>Application Load Balancer (ALB):</strong>
+- Layer 7 (HTTP/HTTPS/HTTP2/gRPC)
+- Terminates SSL at the load balancer
+- Content-based routing (route /api/* to one backend, /web/* to another)
+- Cookie-based session affinity
+- WAF integration for DDoS and application-layer attack protection
+- Supports health checks at the HTTP level (check /health endpoint, not just TCP)
+- Use cases: web applications, APIs, microservices
+
+<strong>Decision framework:</strong>
+- Protocol is HTTP/HTTPS → ALB
+- Need content routing or WAF → ALB
+- UDP or non-HTTP → NLB
+- Need to preserve client IP without X-Forwarded-For → NLB
+- Ultra-low latency is critical (e.g., trading) → NLB
+
+As a Sr. Director, you should know the trade-off and be able to explain it to engineering teams who are designing new services.`
+  },
+  {
+    q: "How do you instrument and observe a production service at enterprise scale?",
+    tag: "technical",
+    answer: `Observability at enterprise scale requires the 'three pillars' plus context:
+
+<strong>Metrics:</strong> Time-series data on system behavior. At UBS I used OCI Monitoring for infrastructure metrics and custom metrics for application-level data. Every service owner defined: golden signals (latency, errors, saturation, traffic), their SLO thresholds, and alert firing conditions. No metric without an owner.
+
+<strong>Logs:</strong> Structured logs in JSON, always. Include: trace ID, service name, environment, severity, timestamp. Stream to OCI Logging Analytics for search and anomaly detection. Retain for regulatory compliance periods (7 years at UBS for financial data).
+
+<strong>Traces:</strong> Distributed tracing for request-level visibility across microservices. Use OpenTelemetry as the instrumentation standard — portable across OCI, AWS, Azure. Trace sampling at 1–5% for normal traffic, 100% for error paths.
+
+<strong>Alerting discipline:</strong> Every alert must be actionable. If the on-call engineer can't do something in response to an alert, the alert is noise. I audited every alert at UBS annually — removed ~40% that had no runbook.
+
+<strong>Dashboards:</strong> One dashboard per service: 5 panels maximum — SLO attainment, error rate, latency p99, saturation, recent deployments. Executives get a roll-up dashboard: all services by tier, green/amber/red. I built our dashboards in OCI Logging Analytics and Grafana.
+
+The cultural rule: if you can't see it, you can't fix it. Observability is not optional infrastructure.`
+  },
+  {
+    q: "How do you approach infrastructure as code and automation at scale?",
+    tag: "technical",
+    answer: `At UBS I owned 200+ IaC solutions across Terraform, Ansible, and OCI Resource Manager. Here's my philosophy:
+
+<strong>Everything is code:</strong> No manual infrastructure changes. Every change goes through version control, code review, and CI/CD. This is non-negotiable. Manual changes are invisible, unrepeatable, and untestable.
+
+<strong>Modular Terraform:</strong> Build reusable modules for common patterns: VCN + subnets, load balancer, DB system, instance pools. Teams consume modules, don't duplicate code. Module registry is owned by the platform team; teams use it via Terraform Registry.
+
+<strong>State management:</strong> Terraform state in OCI Object Storage with state locking (prevent concurrent applies). Never store state locally.
+
+<strong>Pipeline:</strong> Every Terraform change: plan in CI (visible output), apply gated by PR approval, auto-apply to dev, manual approval for prod. All applies logged.
+
+<strong>Policy as code:</strong> OCI Security Zones + Sentinel policies to enforce guardrails: no public-facing storage, encryption required, mandatory tagging. Non-compliant resources get auto-remediation or auto-termination.
+
+<strong>Drift detection:</strong> Daily scheduled plan runs detect drift between desired and actual state. Any drift pages on-call. At UBS, we had zero unexplained drift for 18 months.
+
+The metric I tracked: % of infrastructure managed by IaC. Target: 100%. We were at 94% when I last checked — the 6% was legacy technical debt on a remediation roadmap.`
+  },
+  {
+    q: "What are OCI's differentiators vs. AWS and Azure from an enterprise architecture perspective?",
+    tag: "technical",
+    answer: `OCI's differentiation is real and worth knowing cold for an Oracle interview:
+
+<strong>Architecture:</strong> OCI was designed from scratch after studying AWS and Azure mistakes. Off-box networking — the hypervisor doesn't share CPU with customer workloads. This gives OCI consistently lower latency and better price-performance for compute. AWS's nitro is a response to this architecture.
+
+<strong>Networking pricing:</strong> OCI charges no egress for data leaving OCI to the internet (up to 10TB/month free, then very low cost). AWS and Azure charge significant egress fees. For data-intensive enterprises, this is a massive cost difference.
+
+<strong>Database:</strong> Oracle's Autonomous Database has no direct equivalent. Self-tuning, self-patching, self-scaling. For Oracle database workloads, OCI is the natural home — dedicated Exadata infrastructure, direct licensing portability.
+
+<strong>Security architecture:</strong> OCI's compartment model, Security Zones, and native Cloud Guard for threat detection are more prescriptive than AWS by design — which is better for regulated industries that need governance guardrails, not just tools.
+
+<strong>Hybrid:</strong> Oracle's Dedicated Region Cloud@Customer brings the full OCI stack to a customer's data center. No AWS equivalent at the same fidelity. Critical for financial services, defense, and healthcare customers who can't put data in public cloud.
+
+<strong>Honest assessment:</strong> AWS has a larger service catalog and more community resources. Azure has better Microsoft ecosystem integration. OCI wins on price-performance, Oracle database workloads, and regulated-industry trust. Know this clearly — interviewers respect honesty about competitive positioning.`
+  },
+  {
+    q: "How do you protect a service from upstream dependency failures?",
+    tag: "technical",
+    answer: `Upstream dependency failures are one of the primary causes of cascading failures — I've seen this at UBS with vendor integrations and internal service dependencies.
+
+<strong>Circuit breaker pattern:</strong> When an upstream dependency starts failing or responding slowly, a circuit breaker 'opens' and stops sending requests — returning a fallback response instead. After a cooldown, it sends test requests. If healthy, it closes. This prevents a slow upstream from taking down your service.
+
+<strong>Timeouts and retries:</strong> Every call to an external service must have a timeout. Never default or no timeout — that's how one slow upstream threads the whole system. Retries must use exponential backoff with jitter to avoid retry storms.
+
+<strong>Bulkhead pattern:</strong> Isolate dependencies using separate thread pools or connection pools. A slow database connection pool shouldn't starve your API thread pool.
+
+<strong>Fallback strategies:</strong> Define explicitly what "degraded mode" looks like for each dependency. Can you serve cached data? Can you skip non-critical enrichment and return a partial response? Partial availability is better than complete unavailability.
+
+<strong>Dependency testing:</strong> I run chaos engineering exercises quarterly — inject latency or failures into dependencies in staging and verify our circuit breakers fire correctly.
+
+At UBS, we mapped every service's dependency tree and ranked dependencies by: criticality, failure mode, and blast radius. Tier 1 dependencies had dedicated circuit breakers and quarterly chaos tests. This discipline prevented 3 major incidents in 2022 that would otherwise have cascaded.`
+  },
+],
+
+situational: [
+  {
+    q: "You join OCI and discover the team has significant technical debt with no remediation plan. What do you do?",
+    tag: "situational",
+    answer: `First: I don't panic, and I don't launch a 'big bang' cleanup. Technical debt is a symptom — I need to understand the cause before prescribing treatment.
+
+<strong>Week 1–2:</strong> Audit the debt. I map it across four categories: security debt (immediate risk), reliability debt (incident-likely), velocity debt (slowing delivery), and innovation debt (blocking new capabilities). I quantify each: what is this costing us in incident time, delivery speed, or business risk?
+
+<strong>Week 3–4:</strong> Build the business case. Technical debt is an abstract concept to leadership. I translate it: "Our current logging infrastructure costs 12 engineering hours per incident to debug. With a $200K investment in observability tooling, we can reduce that to 2 hours, saving $400K/year at our current incident rate." Real numbers win resource allocation.
+
+<strong>Month 2:</strong> Ring-fence capacity. I negotiate with leadership for a standing 20% of engineering time dedicated to debt remediation. Not a sprint, not a hackathon — a sustained commitment. I show the impact metrics quarterly so they can see the return.
+
+<strong>Month 3+:</strong> Prioritize ruthlessly. Security debt is done first, always. Then reliability debt. I sequence velocity and innovation debt around delivery commitments. I never let debt remediation block a critical customer commitment.
+
+The key: don't choose between delivering new features and paying down debt. That's a false choice. Build the capacity for both.`
+  },
+  {
+    q: "Your team misses a major production deadline with executive visibility. How do you handle it?",
+    tag: "situational",
+    answer: `Missing a high-visibility deadline is a leadership test. The worst thing I can do is hide it, blame the team, or over-explain.
+
+<strong>Immediately (within hours of knowing):</strong> I inform my manager directly — verbally first, then in writing. I do not let them hear it from someone else. I give: what happened, what we know now, what I'm doing about it, and when I'll have a full assessment.
+
+<strong>Within 24 hours:</strong> I give a written post-mortem to leadership. Not to assign blame — to give them the honest picture: what the original estimate was based on, what changed, what we should have caught earlier, and what I'm changing to prevent recurrence.
+
+<strong>To my team:</strong> I don't throw them under the bus. Publicly or privately. If I'm the leader, I own the outcome. I do have honest 1:1 conversations about what each person could have done differently — including myself.
+
+<strong>Recovery plan:</strong> I give a revised commitment with credibility: this is what done looks like, this is the new date, this is how I've protected it. And I deliver.
+
+<strong>What I don't do:</strong> I don't offer explanations that read as excuses. I don't minimize the impact to the business. I don't make commitments I'm not confident in just to make the conversation easier.
+
+Leadership trust is rebuilt through delivery, not through explanation. I say less and deliver more.`
+  },
+  {
+    q: "A senior engineer on your team disagrees publicly with a key architectural decision. How do you handle it?",
+    tag: "situational",
+    answer: `Public disagreement from a senior engineer is actually valuable information — it means someone is engaged enough to fight for what they believe is right. My response depends entirely on the context.
+
+<strong>If the decision hasn't been finalized:</strong> Excellent. I create space for the technical debate. I invite them to present their case formally — with data, trade-offs, and a counter-proposal. I ask questions to stress-test both positions. If they make a better argument, I change the decision. That's not weakness; that's good engineering culture.
+
+<strong>If the decision is finalized and they're relitigating it:</strong> I have a private conversation first. I acknowledge the disagreement is real and their concerns were valid. But I explain: the decision was made with the information we had, and relitigating it publicly undermines execution. I ask them to disagree and commit — and if they can't commit, I need to know that explicitly.
+
+<strong>If the disagreement is about implementation details within a finalized direction:</strong> I give them ownership of those details. Senior engineers who feel heard are more likely to execute well even when they didn't get everything they wanted.
+
+<strong>What I never do:</strong> Escalate a technical disagreement to an HR issue without having the technical conversation first. Dismiss expertise because someone was uncomfortable making their case publicly. Mistake loudness for correctness.
+
+The best technical cultures have productive disagreement. My job is to make sure it produces better decisions, not just better feelings.`
+  },
+  {
+    q: "You're asked to deliver a project that you believe is technically impossible in the given timeline. What do you do?",
+    tag: "situational",
+    answer: `I don't accept an impossible commitment. But I also don't just say no — that's abdication, not leadership.
+
+<strong>Step 1: Verify my assessment.</strong> I'm wrong sometimes. I involve my strongest technical leads in the scoping. If they confirm: impossible in this timeline, I have a defensible position.
+
+<strong>Step 2: Reframe the conversation.</strong> I go back to the requester with three options, not a rejection:
+Option A: Original scope, original quality, revised timeline — here's when we can deliver it properly.
+Option B: Reduced scope, original timeline — here's what we can deliver by the date, and here's what we cut.
+Option C: Full scope, original timeline, but here's what we'd need (resources, reduced other commitments) to make it possible.
+
+<strong>Step 3: Be explicit about the consequence of each.</strong> If they choose the impossible timeline without adjusting scope or resources, I document my assessment of the risk clearly and in writing. Then I execute as well as I possibly can.
+
+<strong>What I don't do:</strong> Agree to an impossible commitment and then fail to deliver. That's worse than the hard conversation. Failing quietly is not leadership — it's conflict avoidance that eventually destroys trust.
+
+At UBS I pushed back on a 30-day compliance deadline that needed 90 days. We negotiated a 60-day timeline with reduced interim scope that satisfied the regulator. The outcome was better than either original position.`
+  },
+  {
+    q: "How do you handle a peer director who is consistently resistant to platform adoption?",
+    tag: "situational",
+    answer: `This is one of the most common and most important leadership challenges in platform engineering — you can't mandate adoption without authority, so you have to earn it.
+
+<strong>First: understand their resistance genuinely.</strong> Is it technical? (The platform doesn't meet their needs.) Is it political? (They feel loss of control.) Is it historical? (They've been burned before.) The approach is completely different for each.
+
+<strong>If technical:</strong> I engage their engineers directly — what are the actual gaps? I build the features or workarounds that remove their objection. Then I make adoption easy — migration support, dedicated onboarding, shared on-call for the transition period.
+
+<strong>If political:</strong> I give them co-ownership. Name them as a co-sponsor of the platform. Involve their team in governance decisions. People protect what they own.
+
+<strong>If historical:</strong> I demonstrate reliability first — let them observe other team's success before asking them to take the risk.
+
+<strong>If none of that works:</strong> I escalate the business risk — not the personality conflict — to our shared leadership. "Here is the cost of non-adoption: duplicated infrastructure, security risk, slower delivery." I let the business case make the argument, not me.
+
+At UBS, I had one persistent non-adopter. After 18 months of engagement, I escalated to our CIO with the cost analysis. The CIO set a firm migration deadline. The peer complied, and the migration went well. Sometimes you need the organizational authority you don't personally have.`
+  },
+  {
+    q: "Describe a time when a project you sponsored failed. What happened?",
+    tag: "situational",
+    star: {
+      S: "At UBS, I sponsored a major observability platform consolidation — replacing 6 separate monitoring tools with a unified stack. I had the business case, the executive support, and the team. The project ran 8 months over schedule and delivered only 60% of the scope before I had to descope the remainder.",
+      T: "I was the executive sponsor, which meant I owned the outcome — including the failure.",
+      A: "The post-mortem revealed three root causes: (1) I had underestimated the complexity of legacy system integration, (2) the team didn't raise blockers early enough because they didn't want to disappoint me, and (3) the scope had grown by 40% through unmanaged feature requests. After the post-mortem, I personally led the rebuild of the scope and governance model. I set up weekly 'red flag' sessions where the team was explicitly invited to surface problems. I instituted a formal change control process for scope additions.",
+      R: "The remaining 40% was delivered 6 months later, properly scoped. More importantly: the governance model I built from the failure became the standard for all major platform programs at UBS. The failure taught my team that raising a flag was safer than suffering in silence — and that lesson was worth more than getting the first project right.",
+      tip: "Oracle wants to see that you own failure fully, learn from it concretely, and that the learning has lasting impact. Don't be defensive. Own it completely."
+    }
+  },
+  {
+    q: "You have to cut 20% of your team due to budget constraints. How do you do it?",
+    tag: "situational",
+    answer: `This is one of the hardest things a leader faces. I've made reductions before, and I have a framework that respects the people involved while protecting the organization's capability:
+
+<strong>Before the decision:</strong> I push back on the constraint once — clearly and with data. "This reduction will eliminate our ability to meet SLA X and deliver roadmap item Y. Do you still want to proceed?" I document the answer.
+
+<strong>Deciding who:</strong> I apply objective criteria first: performance ratings, skill criticality for the next 12 months, and coverage (no function goes to single-threaded). I avoid cuts based on cost alone — a senior engineer is more expensive but may be 10x more productive than a junior one.
+
+<strong>The notification:</strong> I do it personally, in a private conversation, same day as HR notification. I am honest about why. I don't hide behind policy. I advocate for the best possible severance and transition support.
+
+<strong>The team that remains:</strong> I hold an all-hands the same day. I tell them everything I can tell them. I answer questions honestly. People fear the unknown more than the truth — uncertainty after a reduction causes more departures than the reduction itself.
+
+<strong>After:</strong> I rescope the roadmap based on the new capacity. I don't pretend we can do the same with 20% less. I communicate the revised commitments to stakeholders with honesty.
+
+The mark of a leader in this moment is not whether you can avoid it. It's whether the people who leave feel they were treated with dignity, and whether the people who stay trust you with their career.`
+  },
+  {
+    q: "How do you handle executive pressure to cut corners on security or reliability?",
+    tag: "situational",
+    answer: `I don't cut corners on security or reliability. But how I communicate that matters enormously.
+
+<strong>I translate the risk into business language.</strong> "We can skip the security review" becomes "We're accepting a 15% probability of a data breach that would cost us $50M in regulatory fines and client remediation. Here is the written risk acceptance I need you to sign." Most executives don't want to sign a risk acceptance — they want to understand the trade-off.
+
+<strong>I offer a real alternative.</strong> Not "no" alone — that's a dead end. "We can't skip the security review, but here's how we compress it from 3 weeks to 1 week by running parallel workstreams and pre-approving standard controls."
+
+<strong>If they still push:</strong> I escalate to my direct manager and to the CISO if necessary. Not in an adversarial way — I surface the risk formally. "I want to make sure leadership has visibility that we are accepting this risk explicitly." That changes the conversation.
+
+<strong>What I've never done:</strong> Agreed to cut a security control without a formal written risk acceptance from the right level of leadership. If something goes wrong, I need to be able to show I flagged it.
+
+At UBS, I had this conversation twice. Both times, bringing the risk to writing changed the executive's position. Nobody wanted their name on a risk acceptance for a material security gap.`
+  },
+  {
+    q: "You inherit an underperforming team with low morale. What is your first 60 days?",
+    tag: "situational",
+    answer: `Low morale usually has a root cause — and it's rarely "the team is bad." My first 60 days are entirely diagnostic:
+
+<strong>Days 1–14:</strong> Listen. Every 1:1 has the same three questions: "What's going well that I should protect?" "What's making it hard to do your best work?" "What would you do differently if you were in my role?" I take notes. I don't make promises. I don't dismiss concerns.
+
+<strong>Days 15–30:</strong> Pattern-match. Across all the 1:1s, what themes emerge? Unclear direction? Poor tooling? A specific person or dynamic that's poisoning the culture? Lack of recognition? I share my synthesis with the team: "Here's what I heard. Here's what I think the themes are. Am I right?" This itself builds trust — being heard is step one.
+
+<strong>Days 31–60:</strong> Act on the highest-leverage item. I pick the one thing I can visibly fix that will make the most difference to day-to-day work. Sometimes it's removing a blocker. Sometimes it's changing a meeting. Sometimes it's a recognition ritual. I fix it, I name it, I attribute it to the team's feedback. This signals: raising issues here leads to change.
+
+<strong>What I don't do in 60 days:</strong> Make any structural changes, evaluate out underperformers, or introduce new processes. Trust must come before change. People who don't trust you will resist every change — even good ones.
+
+By day 60, my goal is: the team believes I see them, I hear them, and I'm working for them. The performance improvement follows from that.`
+  },
+  {
+    q: "What's the hardest feedback you've ever received, and how did you handle it?",
+    tag: "situational",
+    star: {
+      S: "In my first year leading the 300-person organization at UBS, I received 360° feedback that multiple senior engineers felt I was 'too decisive' — that I made decisions without giving people enough space to be heard, and that my confidence sometimes read as dismissiveness.",
+      T: "This was hard to hear because I believed I was being decisive in service of the team. But the feedback was consistent across 6 respondents, so I couldn't dismiss it as one person's opinion.",
+      A: "I took it seriously. I brought it to my coach and my manager. I started a practice I called 'pre-decision listening' — for any decision with org-wide impact, I did a structured 48-hour listening period where I explicitly asked for dissent and alternative views before announcing my position. I made the change public: 'I heard that I've been moving too fast. Here's what I'm changing and I'd like you to hold me accountable.'",
+      R: "The next 360° cycle showed a significant improvement in 'values my input' and 'creates space for different perspectives.' More importantly, the quality of my decisions improved because I was hearing signal I'd been missing. The engineer who gave the sharpest feedback became one of my most trusted advisors. Taking feedback at face value and acting on it is one of the most powerful signals of psychological safety a leader can send.",
+      tip: "This is an 'Own Without Ego' story. Oracle values leaders who receive hard feedback with humility and act on it. Don't pick a trivial example — pick something that genuinely challenged you."
+    }
+  },
+],
+
+};
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// STORIES DATA
+// ═══════════════════════════════════════════════════════════════════════════════
+const STORIES = [
+  {
+    id: 1, tag: "Greenfield Build",
+    title: "UBS Cloud Platform: Zero to Global Scale",
+    metric: "1,000+", sub: "Production applications deployed",
+    summary: "Built UBS's inaugural public cloud platform (Azure) from zero — architecture, governance, security, training, global rollout. No playbook, no precedent, 12 months. Maps to: Customers First, Act Now, Nail the Basics.",
+    values: ["Customers First", "Act Now & Iterate", "Nail the Basics"]
+  },
+  {
+    id: 2, tag: "Org Builder",
+    title: "SRE Practice: 0 → 300+ Engineers",
+    metric: ">75%", sub: "Operational stability improvement",
+    summary: "Built UBS Cloud SRE from zero on Google SRE principles. SLO/error-budget frameworks, blameless postmortem culture, 50/50 ops-automation split, follow-the-sun across 3 continents. Maps to: Own Without Ego, Innovate Together.",
+    values: ["Own Without Ego", "Innovate Together", "Embrace Change"]
+  },
+  {
+    id: 3, tag: "Consumer Scale",
+    title: "Asurion: 87% Failure Rate Reduction",
+    metric: "87%", sub: "Failure rate reduction in 9 years",
+    summary: "Led engineering across infrastructure, SRE, and full-stack at Asurion — consumer-scale, zero-tolerance availability. Virtualized 10,000+ servers, deployed enterprise monitoring, managed 30-person dev team. Maps to: Nail the Basics, Customers First.",
+    values: ["Customers First", "Nail the Basics", "Act Now & Iterate"]
+  },
+  {
+    id: 4, tag: "Change Agent",
+    title: "Vendor Governance: Recovered Millions in SLA Breach Credits",
+    metric: "$MM", sub: "Recovered in SLA breach credits",
+    summary: "Built end-to-end vendor governance program at UBS — defined policies, security requirements, contractual controls, SLA scorecards. Tracked performance and institutionalized accountability. Maps to: Challenge Ideas, Champion Execution.",
+    values: ["Challenge Ideas", "Champion Execution", "Customers First"]
+  },
+  {
+    id: 5, tag: "Compliance Leadership",
+    title: "Regulatory Reviews: Zero Audit Findings",
+    metric: "0", sub: "Regulatory audit findings for 3 years",
+    summary: "Led closure of multiple thematic regulatory reviews at UBS. Designed RBAC/IAM frameworks, production readiness gates, and compliance controls embedded before deployment. Achieved zero production-readiness audit findings for 36 months.",
+    values: ["Nail the Basics", "Own Without Ego", "Customers First"]
+  },
+  {
+    id: 6, tag: "Innovation",
+    title: "AI & Data Mesh: AIOps-Driven Platform",
+    metric: "800+", sub: "Engineering hours saved per month",
+    summary: "Led AI & Data Mesh capabilities at UBS — AIOps, predictive observability, scalable inference pipelines. Extended SRE culture into next-generation platform engineering. Engineered 200+ IaC/automation solutions.",
+    values: ["Act Now & Iterate", "Innovate Together", "Embrace Change"]
   }
-  regenBtn.disabled = false;
-  regenBtn.classList.remove('spinning');
-}
+];
 
-function toggleExpand(idx) {
-  document.getElementById('card-' + idx).classList.toggle('expanded');
-}
+// ═══════════════════════════════════════════════════════════════════════════════
+// OCI CHEAT SHEET DATA
+// ═══════════════════════════════════════════════════════════════════════════════
+const OCI_CARDS = [
+  { icon: "🌐", title: "Regions & Availability Domains", body: "OCI has <strong>regions</strong> worldwide. Each region has 1–3 <strong>Availability Domains (ADs)</strong> — physically independent data centers. Each AD has 3 <strong>Fault Domains</strong> for rack-level isolation. Always deploy across multiple ADs for HA." },
+  { icon: "🔒", title: "Compartments & IAM", body: "Compartments are logical containers for resources (up to 6 nested levels). IAM Policies: 'Allow group X to manage Y in compartment Z.' Dynamic Groups for instance principals. Identity Domains for SSO and federation." },
+  { icon: "🕸️", title: "VCN & Networking", body: "<strong>VCN:</strong> Your private cloud network. <strong>Subnets:</strong> public (internet-facing) or private. <strong>Gateways:</strong> Internet (public), NAT (outbound-only), Service (private OCI access), DRG (on-prem VPN/FastConnect)." },
+  { icon: "⚖️", title: "Load Balancers", body: "<strong>NLB:</strong> Layer 4, TCP/UDP, ultra-low latency, preserves client IP, millions of RPS. <strong>ALB:</strong> Layer 7, HTTP/HTTPS, SSL termination, content routing, WAF integration, cookie affinity." },
+  { icon: "💾", title: "Storage Options", body: "<strong>Block Volume:</strong> persistent storage for compute, 99.99% SLA. <strong>Object Storage:</strong> 11-nines durability, S3-compatible. <strong>File Storage:</strong> NFS-compatible shared file system. <strong>Archive Storage:</strong> cold, cheaper, slower restore." },
+  { icon: "🤖", title: "Autonomous Database", body: "Self-patching, self-tuning, self-scaling Oracle DB. OLTP and ADW (analytics) workload types. Dedicated Exadata infrastructure for highest performance. No DBA required for routine operations. OCI's key differentiator vs. AWS/Azure." },
+  { icon: "🛡️", title: "Security Services", body: "<strong>Cloud Guard:</strong> threat detection and auto-remediation. <strong>Security Zones:</strong> enforce policies (no public IPs, encryption required). <strong>Vault:</strong> customer-managed keys (BYOK) with HSM. <strong>WAF:</strong> DDoS + application-layer protection." },
+  { icon: "👁️", title: "Observability & Monitoring", body: "<strong>OCI Monitoring:</strong> metrics, alarms, auto-scaling triggers. <strong>OCI Logging:</strong> centralized log aggregation, retention policies. <strong>Logging Analytics:</strong> ML-based log analysis, anomaly detection. <strong>Application Performance Monitoring (APM):</strong> distributed tracing." },
+  { icon: "⚡", title: "Compute Options", body: "<strong>VM instances:</strong> flexible shapes, pay per OCPU. <strong>Bare Metal:</strong> dedicated physical server, no hypervisor overhead. <strong>Container Engine (OKE):</strong> managed Kubernetes. <strong>Functions:</strong> serverless, event-driven. <strong>HPC:</strong> RDMA networking for HPC clusters." },
+  { icon: "🔗", title: "Connectivity", body: "<strong>FastConnect:</strong> dedicated private circuit to OCI (1Gbps–100Gbps). <strong>VPN:</strong> IPSec over internet. <strong>Dedicated Region:</strong> full OCI stack in your data center. <strong>Multicloud:</strong> Oracle Interconnect for Azure (direct private connectivity)." },
+  { icon: "🔄", title: "Key OCI Services to Know", body: "<code>OCI Queue</code> — managed message queue. <code>Oracle Streaming</code> — Kafka-compatible event streaming. <code>OCI Cache</code> — managed Redis. <code>Data Integration</code> — ETL/ELT. <code>GoldenGate</code> — real-time data replication." },
+  { icon: "💰", title: "OCI Pricing Differentiators", body: "OCI has <strong>no egress charges</strong> for internet traffic (up to 10TB/month free). All services priced by consumption. Universal Credits for flexibility across services. Bring Your Own License (BYOL) for Oracle software." },
+];
 
-function buildPillars() {
-  const container = document.getElementById('pillars-container');
-  pillars.forEach((p, i) => {
-    const card = document.createElement('div');
-    card.className = 'pillar-card';
-    card.id = 'card-' + i;
-    card.style.animationDelay = (0.55 + i * 0.07) + 's';
-    card.innerHTML = `
-      <div class="pillar-header" onclick="toggleExpand(${i})">
-        <div class="pillar-num" style="color:${p.color}">${p.num}</div>
-        <div class="pillar-info">
-          <div class="pillar-name">${p.name}</div>
-          <div class="pillar-tag">${p.tag}</div>
-        </div>
-        <div class="pillar-controls">
-          <button class="icon-btn speak-btn" id="spk-${i}" onclick="event.stopPropagation(); speakPillar(${i})" title="Play audio">
-            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 5h3l4-3v12l-4-3H3V5z"/><path d="M10.5 5.5a4.5 4.5 0 0 1 0 5" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>
-          </button>
-          <button class="expand-btn" onclick="event.stopPropagation(); toggleExpand(${i})">⌄</button>
+// ═══════════════════════════════════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════════════════════════════════
+function renderQA(sectionKey, containerId) {
+  const items = DATA[sectionKey];
+  const container = document.getElementById(containerId);
+  if (!container || !items) return;
+
+  container.innerHTML = items.map((item, i) => {
+    const id = sectionKey + '_' + i;
+    const answerHtml = item.star
+      ? `<div class="star-block">
+          <div class="star-row"><div class="star-label S">S</div><div class="star-text">${item.star.S}</div></div>
+          <div class="star-row"><div class="star-label T">T</div><div class="star-text">${item.star.T}</div></div>
+          <div class="star-row"><div class="star-label A">A</div><div class="star-text">${item.star.A}</div></div>
+          <div class="star-row"><div class="star-label R">R</div><div class="star-text">${item.star.R}</div></div>
+          ${item.star.tip ? `<div class="star-tip">💡 ${item.star.tip}</div>` : ''}
+        </div>`
+      : `<div class="plain-answer">${item.answer}</div>`;
+
+    const ttsText = item.star
+      ? `${item.q}. Situation: ${item.star.S} Task: ${item.star.T} Action: ${item.star.A} Result: ${item.star.R}`
+      : `${item.q}. ${(item.answer || '').replace(/<[^>]*>/g,'').substring(0,1500)}`;
+
+    return `<div class="qa-card">
+      <div class="qa-question" id="q-${id}" onclick="toggleQA('${id}')">
+        <div class="qa-q-num">${String(i+1).padStart(2,'0')}</div>
+        <div class="qa-q-text">${item.q}</div>
+        <span class="qa-q-tag ${item.tag}">${item.tag}</span>
+        <span class="qa-chevron" id="ch-${id}">▶</span>
+      </div>
+      <div class="qa-answer" id="a-${id}">
+        <div class="qa-answer-inner">
+          ${answerHtml}
+          <div class="tts-bar">
+            <button class="tts-btn" onclick="speakText(\`${ttsText.replace(/`/g,"'")}\`, this)" disabled>▶ Listen</button>
+            <span class="tts-label">ElevenLabs TTS · ~${Math.round(ttsText.length/15)}s</span>
+          </div>
         </div>
       </div>
-      <div class="speaking-indicator"><div class="dot-anim"><span></span><span></span><span></span></div><span>Speaking…</span></div>
-      <div class="pillar-body">
-        <div class="script-header">
-          <div style="display:flex;align-items:center;gap:8px">
-            <div class="script-label">Your script</div>
-            <span class="version-badge" id="badge-${i}">v1</span>
-          </div>
-          <button class="regen-btn" id="regen-${i}" onclick="regenerateScript(${i})">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5A6.5 6.5 0 0 0 2 8"/><path d="M2.5 13.5A6.5 6.5 0 0 0 14 8"/><polyline points="13.5,2.5 13.5,5.5 10.5,5.5"/><polyline points="2.5,13.5 2.5,10.5 5.5,10.5"/></svg>
-            ✦ Fresh script
-          </button>
-        </div>
-        <div class="script-text" id="text-${i}">${p.morning}</div>
-        <div class="affirmation-note">${p.note}</div>
-      </div>`;
-    container.appendChild(card);
-  });
+    </div>`;
+  }).join('');
 }
 
-buildPillars();
+function renderStories() {
+  const container = document.getElementById('storiesGrid');
+  if (!container) return;
+  container.innerHTML = STORIES.map(s => `
+    <div class="story-card">
+      <div class="story-tag">${s.tag}</div>
+      <div class="story-title">${s.title}</div>
+      <div class="story-metric">${s.metric}</div>
+      <div class="story-sub">${s.sub}</div>
+      <div style="margin-top:10px;font-size:13px;color:var(--text-muted);line-height:1.5;">${s.summary}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
+        ${s.values.map(v => `<span class="t-tag" style="border-color:var(--oracle-red-dim);color:var(--oracle-red);">${v}</span>`).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderOCI() {
+  const container = document.getElementById('ociCheatGrid');
+  if (!container) return;
+  container.innerHTML = OCI_CARDS.map(c => `
+    <div class="cheat-card">
+      <div class="cheat-title">${c.icon} ${c.title}</div>
+      <div class="cheat-body">${c.body}</div>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  renderQA('behavioral', 'qa-behavioral');
+  renderQA('strategic', 'qa-strategic');
+  renderQA('technical', 'qa-technical');
+  renderQA('situational', 'qa-situational');
+  renderStories();
+  renderOCI();
+  updateApiStatus();
+  if (elevenLabsKey) {
+    document.getElementById('apiKeyInput').value = elevenLabsKey;
+  }
+});
 </script>
 </body>
 </html>
